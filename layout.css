@@ -408,28 +408,29 @@ body.layout-library-open .section-float-nav { display:none; }
 
 .header-logos { display:flex;align-items:center;gap:14px; }
 .sensenova-logo { display:block;width:auto;height:24px; }
-.hero { min-height:0;padding:28px 0 12px; }
-.hero-inner { display:flex;flex-direction:column;align-items:center;gap:0;text-align:center; }
+.hero { min-height:calc(100svh - var(--nav-height) - 1px);padding:clamp(24px,5svh,72px) 0 max(10px,env(safe-area-inset-bottom)); }
+.hero-inner { display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left; }
 .hero-inner > :not(.hero-flow) { grid-column:auto; }
-.hero-title { font-size:clamp(54px,6vw,86px);margin:0; }
-.hero-tools { margin-top:16px; }
-.hero-actions { justify-content:center;flex-wrap:wrap;gap:10px; }
+.hero-title { font-size:clamp(84px,10.5vw,148px);margin:0; }
+.hero-authors { margin-top:clamp(12px,1.4vw,18px);font-size:15px;line-height:1.75;text-align:left;color:#34433a; }
+.hero-scroll-cue { margin:auto auto 0;position:sticky;bottom:auto;margin-bottom:80px; }
+.hero-tools { margin-top:clamp(20px,3.5svh,36px); }
+.hero-actions { justify-content:flex-start;flex-wrap:wrap;gap:10px; }
 .hero-overview { display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(1000px,calc(100% - 48px));margin:0 auto;padding:28px 0 34px;text-align:left; }
 .hero-overview > div { max-width:none; }
 .hero-overview h2 { margin:0 0 8px;font-size:22px; }
 .hero-overview p { margin:0;color:#65766c;font-size:14px;line-height:1.5; }
 .overview-thumbnail { display:block;width:100%;border:1px solid #dce5dd;border-radius:12px;overflow:hidden;background:white; }
 .overview-thumbnail img { display:block;width:100%;height:auto; }
-.early-preview { padding-top:20px; }
+.early-preview { padding-top:40px; }
 .preview-heading h2 { margin:4px auto 12px; }
 .task-deck { margin-top:0; }
 .section-kicker,.layout-pane-summary,.longform-story,.chapter-note { display:none; }
 .citation-coming-soon { display:inline-block;margin-top:12px;color:#65766c;font-size:13px; }
 @media(max-width:700px) {
- .hero { padding:16px 0 8px; }
+ .hero-inner { width:calc(100% - 32px);margin-inline:16px 0;padding:0; }
  .hero-flow { position:absolute;inset:0;height:100%;margin:0; }
- .hero-title { font-size:46px; }
- .hero-tools { margin-top:12px; }
+ .hero-title { font-size:clamp(54px,16vw,92px); }
  .hero-actions { gap:4px;flex-wrap:nowrap; }
  .hero-actions .button { min-height:44px;font-size:11px;white-space:nowrap; }
  .hero-actions .button-primary { padding-inline:12px; }
@@ -438,7 +439,6 @@ body.layout-library-open .section-float-nav { display:none; }
  .hero-overview { gap:12px;width:calc(100% - 40px);padding:24px 0 30px; }
  .hero-overview h2 { font-size:18px;margin-bottom:4px; }
  .hero-overview p { font-size:12px;line-height:1.35; }
- .early-preview { padding-top:18px; }
  .preview-heading h2 { margin:4px 10px 8px;font-size:26px; }
  .task-deck { margin-top:0; }
  .section-float-nav { overflow-x:auto; }
@@ -728,23 +728,20 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
  .hero-actions .button { font-size:13px; }
 }
 
-.hero-subtitle { max-width:none;margin:4px 0 0;font-size:14px;line-height:1.4;letter-spacing:0; }
-@media(max-width:700px) {
- .hero-subtitle { max-width:340px;margin:6px 16px 0;font-size:12px;line-height:1.35; }
-}
+.hero-subtitle { max-width:42ch;margin:clamp(22px,2.4vw,34px) 0 0;font-size:clamp(22px,2vw,28px);line-height:1.4;letter-spacing:0;text-align:left;color:#3f4d45; }
 
 .early-preview:hover .deck-card,.task-deck.is-animating .deck-card { will-change:transform; }
 .deck-card.is-rear .orbit-back { box-shadow:0 0 0 2px #fff,0 4px 9px #173c281c; }
 .orbit-halo { filter:none; }
 .deck-card video { transition:opacity .18s ease; }
 
-.early-preview { padding:14px 24px 20px; }
+.early-preview { padding:40px 24px 20px; }
 .preview-heading h2 { margin:0 auto 8px;font-size:clamp(30px,3vw,44px);line-height:1.1; }
 .task-deck { max-width:1120px;height:500px;margin:0 auto; }
 .deck-card { top:42%;width:calc(330px * var(--orbit-width));height:calc(330px * var(--orbit-height)); }
 .deck-controls { margin:0 auto 4px; }
 @media(max-width:700px) {
- .early-preview { padding:16px 10px 18px; }
+ .early-preview { padding:40px 10px 18px; }
  .preview-heading h2 { margin:0 10px 8px;font-size:26px; }
  .task-deck { height:440px; }
  .deck-card { top:45%;width:calc(270px * var(--orbit-width));height:calc(270px * var(--orbit-height)); }
