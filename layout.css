@@ -890,3 +890,10 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 /* One short use-case line under the ring heading. */
 .preview-heading > p { max-width:640px;margin:0 auto;color:#65766c;font-size:15px;line-height:1.6;text-wrap:balance; }
 @media(max-width:700px) { .preview-heading > p { margin:0 14px;font-size:13.5px; } }
+
+
+@media(min-width:1100px) {
+ .longform-index { overflow-x:hidden; gap:8px; }
+ .longform-choice { flex:1 1 0; min-width:0; box-sizing:border-box; }
+ .longform-choice > span { min-width:0; }
+}

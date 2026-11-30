@@ -423,7 +423,7 @@
     watchRing();
     let nav=$('.section-float-nav');
     if(!nav){nav=document.createElement('nav');nav.className='section-float-nav';nav.setAttribute('aria-label','Page sections');document.body.append(nav);}
-    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['three-ways','Gallery'],['citation','Citation']];
+    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['citation','Citation']];
     nav.innerHTML=sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');updateSectionNav();
   }
   const ringPreview=document.createElement("video");
@@ -504,8 +504,6 @@
   }
   function stepDeck(direction){const next=(previewIndex+direction+previewEntries().length)%previewEntries().length;if(next===previewIndex)return false;stopVideos();previewIndex=next;positionDeck();return true;}
   addEventListener('resize',()=>{if(board&&$('.task-deck'))positionDeck(false);});
-  let wheelTotal=0,wheelLast=0,wheelMoved=0;
-  document.addEventListener('wheel',event=>{if(!event.target.closest('.task-deck')||dialog.open||event.ctrlKey)return;const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY,direction=Math.sign(delta);if(!direction)return;event.preventDefault();const now=performance.now();if(now-wheelLast>180)wheelTotal=0;wheelLast=now;if(now-wheelMoved<350)return;wheelTotal+=delta*(event.deltaMode===1?16:event.deltaMode===2?400:1);if(Math.abs(wheelTotal)>65){stepDeck(Math.sign(wheelTotal));wheelTotal=0;wheelMoved=now;}},{passive:false});
   document.addEventListener('keydown',event=>{if(event.target.closest('.task-deck')&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();stepDeck(event.key==='ArrowRight'?1:-1);}});
   function showTaskInfo(id) {
     const entry=paneById('pane-task-gallery')?.items.find(e=>e.id===id),item=entry&&byId[id];if(!item)return;
@@ -575,7 +573,7 @@
   addEventListener('resize',()=>{clearTimeout(galleryResize);galleryResize=setTimeout(()=>{if(!edit&&$('.task-gallery-grid')){$('#three-ways').querySelectorAll('video[src],audio[src]').forEach(unloadMedia);renderTaskCards();}},120);});
   document.addEventListener('wheel',event=>{const strip=event.target.closest('.firstlook-strip');if(!strip||event.ctrlKey)return;const delta=Math.abs(event.deltaX)>Math.abs(event.deltaY)?event.deltaX:event.deltaY;if(!delta)return;if((delta<0&&strip.scrollLeft<=0)||(delta>0&&strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1))return;event.preventDefault();strip.scrollBy({left:delta,behavior:'smooth'});},{passive:false});
   document.addEventListener('keydown',event=>{const strip=event.target.closest('.firstlook-strip');if(strip&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();strip.scrollBy({left:(event.key==='ArrowRight'?1:-1)*strip.clientWidth/3,behavior:'smooth'});}});
-  const actionAsset = id => id==='pane-action-1'?'/assets/action-speakers-r014':`/assets/action-${id}-r006`;
+  const actionAsset = id => id==='pane-action-1'?'/assets/action-speakers-r037b':`/assets/action-${id}-r037b`;
   const motionChooser = (panes, pane) => `<div class="motion-select" role="group" aria-label="Choose a motion example">${panes.map((p,i)=>`<button data-motion-choice="${escape(p.id)}" aria-pressed="${p.id===pane.id}" aria-label="${escape(`Motion example ${i+1}, ${p.items.length} directions`)}"><img loading="lazy" decoding="async" src="${escape(poster(p.items[0],byId[p.items[0].id]))}" alt=""></button>`).join('')}</div>`;
   function actionShowcase() {
     const panes=board.panes.filter(p=>p.id.startsWith('pane-action-'));
@@ -638,7 +636,7 @@
   }
   const timeLabel=seconds=>`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
   const longTitle = () => `Minutes to Hours${new Set(longIndexes().map(i => longData(i).language).filter(Boolean)).size > 1 ? ", Across Languages" : ""}`;
-  const longDuration = d => d.duration >= 3600 ? `${Math.floor(d.duration/3600)} h ${Math.floor(d.duration%3600/60)} min` : `${Math.round(d.duration/60)} min`;
+  const longDuration = d => d.duration <= 3660 ? `${d.duration >= 3600 ? 60 : Math.round(d.duration/60)} min` : `${Math.floor(d.duration/3600)} h ${Math.floor(d.duration%3600/60)} min`;
   let longFull=false,longVisible=false,longObserver=null;
   function longIndexes() {
     const visible=board.longform_visible||[];
@@ -651,7 +649,7 @@
     const unit=d.duration<300?1:60; const moments=d.times || [0,Math.floor(d.duration*.25/unit)*unit,Math.floor(d.duration*.5/unit)*unit,Math.max(0,Math.floor((d.duration-(unit===1?10:60))/unit)*unit)];
     return `<article class="layout-pane longform-showcase" id="longform"><div class="section-heading"><div><h2 class="section-title">${escape(longTitle())}</h2></div></div>
       <div class="longform-layout"><div class="longform-main ${d.chapter&&!longFull?'has-film':''}"><div class="longform-screen"><video controls muted loop preload="none" playsinline data-poster="${escape(d.poster)}" data-long-video></video></div>
-      <div class="longform-now"><span>${escape(longDuration(d))}</span></div><p class="longform-task">${d.language?escape(d.language)+' · ':''}${escape(shortTask(d.task))}</p>
+      <div class="longform-now"><span>${escape(longDuration(d))}</span></div>
       <div class="longform-footer"><button class="source-prompt-link" data-long-full>Watch full length ↗</button>${d.chapter?'':`<div class="longform-chapters" aria-label="Jump to a moment">${[...new Set(moments)].map(t=>`<button data-long-time="${t}">${timeLabel(t)} ↗</button>`).join('')}</div>`}<button class="source-prompt-link" data-long-open="${longChoice}">Original & prompts ↗</button></div></div>
       ${d.chapter?chapterStrip(d):''}
       <div class="longform-index" role="group" aria-label="Choose a full-length video">${indexes.map(i=>{const x=longData(i);return `<button class="longform-choice" data-long-choice="${i}" aria-pressed="${i===longChoice}" aria-label="${escape(`${x.title}, ${longDuration(x)}`)}"><img src="${escape(x.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escape(longDuration(x))}</strong></span></button>`;}).join('')}</div></div></article>`;
@@ -743,20 +741,20 @@
     railObserver.disconnect();
     toolbar.innerHTML = staticSite ? '' : `<a href="/versions/index.html">Versions · r033</a><button data-action="toggle-edit" aria-pressed="${edit}">${edit ? "Edit: on" : "Edit"}</button>${edit ? `<button data-action="toggle-library" aria-pressed="${drawerOpen}">${drawerOpen ? "Hide library" : "Library"}</button><button data-action="add-pane">+ Pane</button><a href="/api/export.md" target="_blank">Export .md</a>` : ""}`;
     const stage=(id)=>{let node=$(`#${id}`);if(!node){node=document.createElement('section');node.id=id;node.className='section section-shell';}return node;};
-    const motion=stage('motion-stage'),tasks=stage('tasks-stage'),long=stage('long-stage');
-    $('#hero-showcase').after(motion);motion.after($('#method-details-container'));$('#method-details-container').after($('#task-proof'));$('#task-proof').after(long);long.after(tasks);tasks.after($('#more-demos'));
+    const motion=stage('motion-stage'),long=stage('long-stage');
+    $('#hero-showcase').after(motion);motion.after($('#method-details-container'));$('#method-details-container').after($('#task-proof'));$('#task-proof').after(long);long.after($('#more-demos'));
     $('#demos').hidden=!edit;
     $('#highlights').hidden=!edit;
     if(edit) {
       $("#task-proof").hidden=true;
-      motion.hidden=tasks.hidden=long.hidden=true;
+      motion.hidden=long.hidden=true;
       $("#layout-first").innerHTML = board.panes.slice(0,2).map((p,i)=>paneHtml(p,i)).join("");
       $("#layout-rest").innerHTML = board.panes.slice(2).map((p,i)=>paneHtml(p,i+2)).join("");
     } else {
-      motion.hidden=tasks.hidden=long.hidden=false;
+      motion.hidden=long.hidden=false;
       $('#task-proof').hidden=false;
       $('#task-proof').innerHTML=comparisonShowcase();
-      motion.innerHTML=actionShowcase();tasks.innerHTML=taskShowcase();long.innerHTML=longShowcase();$('#three-ways').dataset.highlight=taskFocus;renderTaskCards();
+      motion.innerHTML=actionShowcase();long.innerHTML=longShowcase();
       renderScenes();
     }
     renderDrawer();
@@ -764,13 +762,6 @@
     watchInputVideos();
     watchLongVideo();
     watchVideoPosters();
-    if(!edit){
-      const tasks=$('#three-ways');
-      if(tasks){
-        const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();ensurePrompts().then(ok=>{if(ok&&activeTask)showTaskInfo(activeTask);});}},{rootMargin:'300px'});
-        observer.observe(tasks);
-      }
-    }
     document.querySelectorAll(".layout-rail .layout-main .layout-player").forEach(player => {
       player.closest(".layout-rail").style.setProperty("--rail-player-height", `${player.offsetHeight}px`);
       railObserver.observe(player);

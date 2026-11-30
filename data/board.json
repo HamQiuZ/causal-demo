@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-23T12:14:48.489112+00:00",
+  "updated": "2026-11-30",
   "panes": [
     {
       "id": "pane-action-1",
@@ -570,13 +570,6 @@
           "comment": ""
         },
         {
-          "id": "R015-r005_wusong",
-          "weight": "e121g700",
-          "caption": "",
-          "label": "",
-          "comment": ""
-        },
-        {
           "id": "R015-r005_columbus",
           "weight": "e121g700",
           "caption": "",
@@ -723,17 +716,6 @@
           "height": 1344,
           "reference_url": "media-small/reference_d019_v2.webp",
           "input_audio_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/QbI7rzsuhhfM5DqmSoZhg.wav"
-        },
-        {
-          "id": "R015-r005_wusong",
-          "weight": "e121g700",
-          "caption": "",
-          "label": "",
-          "comment": "",
-          "width": 1344,
-          "height": 768,
-          "reference_url": "media-small/r015_r005_wusong_e121g700_poster_v2.webp",
-          "input_audio_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/Pqmd66uMwtG5AMc_svAtc.wav"
         },
         {
           "id": "D057",
@@ -1038,7 +1020,7 @@
       "language": "English",
       "duration": 6045.125,
       "src": "https://huggingface.co/keizez3/CausalGen/resolve/50d190e82b71c45cf49b7ee0df1162f9d4f23f6e/media/hourly_01@1.web720.mp4",
-      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/GlAQWD02R_5FgIVS5ewgU.webm",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/718Am8yaLMOKPTyjkPrNL.webm",
       "poster": "media-small/hourly_01_poster_v2.webp",
       "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/50d190e82b71c45cf49b7ee0df1162f9d4f23f6e/media/hourly_01@1.web720.mp4",
       "prompts_url": "data/prompts/hourly-01.json",
@@ -1052,21 +1034,93 @@
       ]
     },
     {
-      "id": "hourly-02",
-      "title": "Hat and teal room",
+      "id": "hourly-03",
+      "title": "Bright room portrait",
       "task": "RefA2V",
       "language": "English",
-      "duration": 3981.042,
-      "src": "https://huggingface.co/keizez3/CausalGen/resolve/50d190e82b71c45cf49b7ee0df1162f9d4f23f6e/media/hourly_02@1.web720.mp4",
-      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/9H_mWr-KoAPRaAV8GuaHA.webm",
-      "poster": "media-small/hourly_02_poster_v2.webp",
-      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/50d190e82b71c45cf49b7ee0df1162f9d4f23f6e/media/hourly_02@1.web720.mp4",
-      "prompts_url": "data/prompts/hourly-02.json",
-      "reference_url": "/assets/longform-r007/hourly/hourly-02-reference.jpg",
-      "collection": "extended"
+      "duration": 3590.816,
+      "src": "https://huggingface.co/keizez3/CausalGen/resolve/c3f74081e4552bec4116cb6ec08415be25890275/media/hourly_03@1.web720.mp4",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/rv7GrpBVA-4q_NRGsG0Za.webm",
+      "poster": "media-small/hourly_03_poster_v2.webp",
+      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/c3f74081e4552bec4116cb6ec08415be25890275/media/hourly_03@1.web720.mp4",
+      "prompts_url": "data/prompts/hourly-03.json",
+      "reference_url": "/assets/longform-r007/hourly/hourly-03-reference.jpg",
+      "collection": "extended",
+      "times": [
+        0.0,
+        840.0,
+        1740.0,
+        2640.0,
+        3580.75
+      ]
+    },
+    {
+      "id": "hourly-04",
+      "title": "Starry-night painter",
+      "task": "RefA2V",
+      "language": "English",
+      "duration": 3572.334,
+      "src": "https://huggingface.co/keizez3/CausalGen/resolve/c3f74081e4552bec4116cb6ec08415be25890275/media/hourly_04@1.web720.mp4",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/WygtJSXA2OosGKes_lzGl.webm",
+      "poster": "media-small/hourly_04_poster_v2.webp",
+      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/c3f74081e4552bec4116cb6ec08415be25890275/media/hourly_04@1.web720.mp4",
+      "prompts_url": "data/prompts/hourly-04.json",
+      "reference_url": "/assets/longform-r007/hourly/hourly-04-reference.jpg",
+      "collection": "extended",
+      "times": [
+        0.0,
+        840.0,
+        1740.0,
+        2640.0,
+        3562.3333333333335
+      ]
+    },
+    {
+      "id": "hourly-05",
+      "title": "Home studio host",
+      "task": "RefA2V",
+      "language": "English",
+      "duration": 3573.75,
+      "src": "https://huggingface.co/keizez3/CausalGen/resolve/c3f74081e4552bec4116cb6ec08415be25890275/media/hourly_05@1.web720.mp4",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/LS_hkV1oW8twcz4qVxYKk.webm",
+      "poster": "media-small/hourly_05_poster_v2.webp",
+      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/c3f74081e4552bec4116cb6ec08415be25890275/media/hourly_05@1.web720.mp4",
+      "prompts_url": "data/prompts/hourly-05.json",
+      "reference_url": "/assets/longform-r007/hourly/hourly-05-reference.jpg",
+      "collection": "extended",
+      "times": [
+        0.0,
+        840.0,
+        1740.0,
+        2640.0,
+        3563.75
+      ]
+    },
+    {
+      "id": "hourly-07",
+      "title": "Sailing-ship navigator",
+      "task": "RefA2V",
+      "language": "English",
+      "duration": 3616.25,
+      "src": "https://huggingface.co/keizez3/CausalGen/resolve/46982ecfe9944e322424a731d62fc721c4ea3a3f/media/hourly_07@1.web720.mp4",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/ws-UAWECXAmw8BWo8WhFC.webm",
+      "poster": "media-small/hourly_07_poster_r037b.webp",
+      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/46982ecfe9944e322424a731d62fc721c4ea3a3f/media/hourly_07@1.web720.mp4",
+      "prompts_url": "data/prompts/hourly-07.json",
+      "reference_url": "/assets/longform-r007/hourly/hourly-07-reference.jpg",
+      "collection": "extended",
+      "times": [
+        0.0,
+        900.0,
+        1800.0,
+        2700.0,
+        3606.25
+      ]
     }
   ],
-  "hidden": [],
+  "hidden": [
+    "R015-r005_wusong"
+  ],
   "showcase_order": [
     "D016",
     "R015-r005_andersen",
@@ -1087,6 +1141,9 @@
   ],
   "longform_visible": [
     "hourly-01",
-    "hourly-02"
+    "hourly-03",
+    "hourly-04",
+    "hourly-05",
+    "hourly-07"
   ]
 }
