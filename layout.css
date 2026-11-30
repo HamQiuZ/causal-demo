@@ -883,3 +883,10 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 @media(max-width:700px) { .early-preview .sum { margin:4px -10px 0; } .early-preview .task-deck { margin-top:20px; } }
 /* How It Works now sits mid-page, between Motion and Inputs: keep the rhythm compact. */
 #method-details-container { margin-top:clamp(40px,4vw,64px); padding-block:clamp(64px,6vw,96px); }
+
+/* Header scrolls away with the page and sits on the hero background (no sticky white bar). */
+.site-header,.site-header.is-scrolled { position:absolute;left:0;right:0;background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none; }
+.header-logos { gap:24px; }
+/* One short use-case line under the ring heading. */
+.preview-heading > p { max-width:640px;margin:0 auto;color:#65766c;font-size:15px;line-height:1.6;text-wrap:balance; }
+@media(max-width:700px) { .preview-heading > p { margin:0 14px;font-size:13.5px; } }
