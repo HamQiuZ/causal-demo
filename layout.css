@@ -870,3 +870,14 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 
 /* Keep the hero scroll cue clear of the bottom-docked float nav. */
 @media (max-width:1679px) { .hero-scroll-cue { margin-bottom:64px; } }
+
+/* Ring arrows share the scroll cue's SVG arrow, ring and colour, so they render the same on every OS. */
+.deck-controls { gap:18px; }
+.deck-controls button { position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--white,#fff);color:var(--green);font-size:0; }
+.deck-controls button::before { content:"";position:absolute;inset:4px;border:1px solid #cbd8d0;border-radius:50%;transition:background-color .18s,border-color .18s; }
+.deck-controls button svg { position:relative;display:block; }
+@media (hover:hover) { .deck-controls button:not(:disabled):hover::before { background-color:var(--soft);border-color:#a4baac; } }
+/* Summary band sits between the heading and the ring. */
+.early-preview .sum { margin:16px -24px 0; }
+.early-preview .task-deck { margin-top:48px; }
+@media(max-width:700px) { .early-preview .sum { margin:4px -10px 0; } .early-preview .task-deck { margin-top:20px; } }

@@ -416,7 +416,8 @@
     const groups=previewGroups(); if(!groups.length) return;
     $('#preview').innerHTML=`<div class="preview-heading"><h2>Bring Any Character to Life</h2></div>
       <div class="task-deck" aria-label="Showcase examples" tabindex="0"><div class="orbit-halo" aria-hidden="true"></div><svg class="orbit-track" viewBox="0 0 1100 520" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="550" cy="213" rx="430" ry="126" transform="rotate(-12 550 213)"/></svg><div class="deck-cards"></div></div>
-      <div class="deck-controls"><button data-deck-step="-1" aria-label="Previous example">←</button><button data-deck-step="1" aria-label="Next example">→</button></div><p class="deck-info" aria-live="polite"></p>`;
+      <div class="deck-controls"><button data-deck-step="-1" aria-label="Previous example"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m5.75-5.75L5 12l5.75 5.75"/></svg></button><button data-deck-step="1" aria-label="Next example"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5.75-5.75L19 12l-5.75 5.75"/></svg></button></div><p class="deck-info" aria-live="polite"></p>`;
+    const band=$('.sum');if(band)$('.preview-heading').after(band);
     renderDeck();
     watchRing();
     let nav=$('.section-float-nav');
