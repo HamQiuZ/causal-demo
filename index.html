@@ -17,16 +17,16 @@
     <title>SenseNova-SekoTalk-H3 — Prompt-Switchable Audio-Video Generation</title>
     <link rel="preconnect" href="https://cdn-uploads.huggingface.co" crossorigin />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=r031" />
-    <link rel="stylesheet" href="layout.css?v=r031" />
-    <link rel="stylesheet" href="summary.css?v=r031" />
+    <link rel="stylesheet" href="styles.css?v=r032" />
+    <link rel="stylesheet" href="layout.css?v=r032" />
+    <link rel="stylesheet" href="summary.css?v=r032" />
     <script src="script.js?v=r030" defer></script>
     <script src="hero-contours.js?v=r030" defer></script>
     <script src="hero-speaker.js?v=r030" defer></script>
     <script src="hero-flow.js?v=r030" defer></script>
     <script src="static.js"></script>
-    <script src="layout.js?v=r031" defer></script>
-    <script src="summary.js?v=r031" defer></script>
+    <script src="layout.js?v=r032" defer></script>
+    <script src="summary.js?v=r032" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -51,8 +51,10 @@
           <div class="hero-flow" aria-hidden="true">
             <canvas class="hero-silk"></canvas>
           </div>
-          <p class="hero-subtitle reveal">Prompt-Switchable Autoregressive Framework for Joint Audio-Video Digital Human Generation</p>
-          <p class="hero-authors authors">Authors</p>
+          <p class="hero-subtitle reveal">
+            Prompt-Switchable Autoregressive Framework<br class="desktop-only" />
+            for Joint Audio-Video Digital Human Generation
+          </p>
           <div class="hero-tools">
             <div class="hero-actions" role="group" aria-label="Project resources">
               <a class="button button-primary" href="https://github.com/ttxxr/Realita-H3-Preview" target="_blank" rel="noreferrer">
@@ -61,13 +63,42 @@
               <a class="button button-ghost" href="https://huggingface.co/sensenova/SekoTalk-H3" target="_blank" rel="noreferrer">
                 Hugging Face
               </a>
-              <a class="button button-secondary" href="#preview">Preview demos</a>
-              <a class="button button-secondary resource-placeholder" role="link" aria-disabled="true">Paper · coming soon</a>
+            </div>
+            <div class="project-details" role="group" aria-labelledby="project-details-title">
+              <h2 class="project-details-title" id="project-details-title">Authors &amp; project details</h2>
+              <div class="project-information">
+                <div class="project-credits">
+                  <p class="hero-eyebrow">SENSETIME RESEARCH <span class="eyebrow-divider">/</span> AUDIO + VIDEO</p>
+                  <p class="authors">
+  <span class="author-name">Tianxiang Ren<sup>*</sup></span>, <span class="author-name">Zesong Qiu<sup>*</sup></span>, <span class="author-name">Xiangyu Fan<sup>†</sup></span>,
+  <span class="author-name">Yukun Wei</span>, <span class="author-name">Yang Gao</span>, <span class="author-name">Bilang Zhang</span>,
+  <br />
+  <span class="author-name">Liang Liu</span>, <span class="author-name">Yang Yong</span>, <span class="author-name">Shiqiao Gu</span>,
+  <span class="author-name">Ruihao Gong</span>, <span class="author-name">Dahua Lin</span>, <span class="author-name">Lei Yang<sup>✉</sup></span>
+</p>
+
+                  <p class="author-affiliations">
+  <span>SenseTime Research</span>
+  <span><sup>*</sup> Equal contribution</span>
+  <span><sup>†</sup> Project leader</span>
+  <span><sup>✉</sup> Corresponding author</span>
+</p>
+                </div>
+                <div class="release-resources">
+                  <a class="button button-secondary" href="#preview" aria-label="Demos section">Demos</a>
+                  <a class="button button-secondary resource-placeholder" role="link" aria-disabled="true">
+                    Paper · coming soon
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-        <a class="hero-scroll-cue" href="#preview" aria-label="Scroll to demos">
-          <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <a class="hero-scroll-cue" href="#preview" aria-label="Scroll down to demos">
+          <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 4.5v14m-5.75-5.75L12 18.5l5.75-5.75"
+              stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </a>
       </section>
 

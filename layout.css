@@ -226,7 +226,6 @@ body.layout-library-open .section-float-nav { display:none; }
 @media(prefers-reduced-motion:reduce) { .preview-card,.section-float-nav a { transition:none; } }
 
 /* r005: capability-led preview and one encoded action film */
-.hero { min-height:760px; }
 .task-preview-grid { max-width:1040px; margin:40px auto 10px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; }
 .task-preview h3 { min-height:90px; margin:0 0 18px; font-size:20px; line-height:1.35; letter-spacing:-.025em; color:#244f3b; }
 .task-preview .preview-card,.task-preview .preview-card.is-featured { width:100%;transform:none; }
@@ -246,7 +245,6 @@ body.layout-library-open .section-float-nav { display:none; }
 .layout-compare-label strong { font-size:12px;line-height:1.4; }
 .layout-compare-captions:empty { display:none; }
 @media(max-width:700px) {
- .hero { min-height:0; }
  .task-preview-grid { grid-template-columns:1fr;gap:28px;margin:28px 10px; }
  .task-preview h3 { min-height:0;font-size:19px;max-width:320px;margin-bottom:14px; }
  .task-preview .preview-frame { height:320px; }
@@ -408,18 +406,6 @@ body.layout-library-open .section-float-nav { display:none; }
 
 .header-logos { display:flex;align-items:center;gap:14px; }
 .sensenova-logo { display:block;width:auto;height:24px; }
-.hero { min-height:calc(100svh - var(--nav-height) - 1px);padding:clamp(24px,5svh,72px) 0 max(10px,env(safe-area-inset-bottom)); }
-.hero-inner { display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left; }
-.hero-inner > :not(.hero-flow) { grid-column:auto; }
-.hero-title { font-size:clamp(84px,10.5vw,148px);margin:0; }
-.hero-authors { margin-top:clamp(12px,1.4vw,18px);font-size:15px;line-height:1.75;text-align:left;color:#34433a; }
-.hero-scroll-cue { margin:auto auto 0;position:sticky;bottom:auto;margin-bottom:80px; }
-.hero-tools { margin-top:clamp(20px,3.5svh,36px); }
-.hero-actions { justify-content:flex-start;flex-wrap:wrap;gap:10px; }
-.hero-overview { display:flex;flex-direction:column;align-items:stretch;gap:14px;width:min(1000px,calc(100% - 48px));margin:0 auto;padding:28px 0 34px;text-align:left; }
-.hero-overview > div { max-width:none; }
-.hero-overview h2 { margin:0 0 8px;font-size:22px; }
-.hero-overview p { margin:0;color:#65766c;font-size:14px;line-height:1.5; }
 .overview-thumbnail { display:block;width:100%;border:1px solid #dce5dd;border-radius:12px;overflow:hidden;background:white; }
 .overview-thumbnail img { display:block;width:100%;height:auto; }
 .early-preview { padding-top:40px; }
@@ -428,23 +414,11 @@ body.layout-library-open .section-float-nav { display:none; }
 .section-kicker,.layout-pane-summary,.longform-story,.chapter-note { display:none; }
 .citation-coming-soon { display:inline-block;margin-top:12px;color:#65766c;font-size:13px; }
 @media(max-width:700px) {
- .hero-inner { width:calc(100% - 32px);margin-inline:16px 0;padding:0; }
- .hero-flow { position:absolute;inset:0;height:100%;margin:0; }
- .hero-title { font-size:clamp(54px,16vw,92px); }
- .hero-actions { gap:4px;flex-wrap:nowrap; }
- .hero-actions .button { min-height:44px;font-size:11px;white-space:nowrap; }
- .hero-actions .button-primary { padding-inline:12px; }
- .hero-actions .button-ghost { padding-inline:10px; }
- .hero-actions .button-secondary { padding-inline:2px; }
- .hero-overview { gap:12px;width:calc(100% - 40px);padding:24px 0 30px; }
- .hero-overview h2 { font-size:18px;margin-bottom:4px; }
- .hero-overview p { font-size:12px;line-height:1.35; }
  .preview-heading h2 { margin:4px 10px 8px;font-size:26px; }
  .task-deck { margin-top:0; }
  .section-float-nav { overflow-x:auto; }
  .section-float-nav a { white-space:nowrap;padding:8px 4px;font-size:9px; }
 }
-@media(max-width:350px) { .hero-actions { flex-wrap:wrap; } }
 
 /* A full-length player with a compact, scrollable catalogue. */
 .longform-toolbar { display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 24px; }
@@ -718,17 +692,13 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 .longform-main.has-film .longform-now{margin-top:8px}.longform-main.has-film .longform-now h3{font-size:26px}
 @media(max-width:900px){.longform-main.has-film{grid-template-columns:1fr;padding:16px}.longform-main.has-film .longform-screen{grid-row:auto}}
 
-.hero { border-bottom:0; }
 .section { padding-block:clamp(32px,3.2vw,46px); }
 #motion-stage .layout-pane,#task-proof .layout-pane,#long-stage .layout-pane,#more-demos .layout-pane { padding-bottom:0; }
 .longform-showcase { padding-top:0!important; }
 .deck-info { max-width:90%;min-height:1.5em;margin:2px auto 0;text-align:center;font-size:12px;line-height:1.5;color:#65766c; }
 @media(max-width:700px) {
- .hero-actions { display:grid;grid-template-columns:max-content max-content;gap:4px 10px;justify-content:center; }
- .hero-actions .button { font-size:13px; }
 }
 
-.hero-subtitle { max-width:42ch;margin:clamp(22px,2.4vw,34px) 0 0;font-size:clamp(22px,2vw,28px);line-height:1.4;letter-spacing:0;text-align:left;color:#3f4d45; }
 
 .early-preview:hover .deck-card,.task-deck.is-animating .deck-card { will-change:transform; }
 .deck-card.is-rear .orbit-back { box-shadow:0 0 0 2px #fff,0 4px 9px #173c281c; }
@@ -790,7 +760,7 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 @media(max-width:900px){.gallery-sidebar .task-gallery-info{max-width:none}.gallery-sidebar{gap:14px}}
 
 /* === r030 structure === */
-@media (min-width:901px) { :root { --shell:min(1280px, calc(100% - 96px)); } }
+
 .layout-banner[hidden] { display:none; }
 .section { --reading-width:var(--shell); }
 
@@ -896,3 +866,7 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 @media (max-width:700px) { .motion-select { justify-items:center; } .motion-select button { width:76px; height:92px; padding:0; } }
 #task-proof .input-pill { order:1; align-self:flex-start; }
 #task-proof .input-audio-compare { order:2; }
+
+
+/* Keep the hero scroll cue clear of the bottom-docked float nav. */
+@media (max-width:1679px) { .hero-scroll-cue { margin-bottom:64px; } }
