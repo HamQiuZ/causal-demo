@@ -881,3 +881,5 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 .early-preview .sum { margin:16px -24px 0; }
 .early-preview .task-deck { margin-top:48px; }
 @media(max-width:700px) { .early-preview .sum { margin:4px -10px 0; } .early-preview .task-deck { margin-top:20px; } }
+/* How It Works now sits mid-page, between Motion and Inputs: keep the rhythm compact. */
+#method-details-container { margin-top:clamp(40px,4vw,64px); padding-block:clamp(64px,6vw,96px); }

@@ -38,7 +38,8 @@
   const promptDialog = document.createElement("dialog");
   promptDialog.className = "layout-dialog original-prompt-dialog";
   promptDialog.innerHTML = '<div class="layout-dialog-header"><h2>Original prompt</h2><button type="button" data-close-original-prompt>Close ✕</button></div><pre></pre><button type="button" data-copy-original-modal>Copy original prompt</button>';
-  document.body.prepend(banner, drawer);
+  drawer.hidden = true;
+  if (!staticSite) document.body.prepend(banner, drawer);
   document.body.append(dialog, promptDialog);
   new ResizeObserver(() => document.documentElement.style.setProperty("--layout-banner-height", `${banner.offsetHeight}px`)).observe(banner);
   const railObserver = new ResizeObserver(entries => entries.forEach(({target}) => {
@@ -422,7 +423,7 @@
     watchRing();
     let nav=$('.section-float-nav');
     if(!nav){nav=document.createElement('nav');nav.className='section-float-nav';nav.setAttribute('aria-label','Page sections');document.body.append(nav);}
-    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['three-ways','Gallery'],['method-details-container','Method'],['citation','Citation']];
+    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['three-ways','Gallery'],['citation','Citation']];
     nav.innerHTML=sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');updateSectionNav();
   }
   const ringPreview=document.createElement("video");
@@ -743,7 +744,7 @@
     toolbar.innerHTML = staticSite ? '' : `<a href="/versions/index.html">Versions · r033</a><button data-action="toggle-edit" aria-pressed="${edit}">${edit ? "Edit: on" : "Edit"}</button>${edit ? `<button data-action="toggle-library" aria-pressed="${drawerOpen}">${drawerOpen ? "Hide library" : "Library"}</button><button data-action="add-pane">+ Pane</button><a href="/api/export.md" target="_blank">Export .md</a>` : ""}`;
     const stage=(id)=>{let node=$(`#${id}`);if(!node){node=document.createElement('section');node.id=id;node.className='section section-shell';}return node;};
     const motion=stage('motion-stage'),tasks=stage('tasks-stage'),long=stage('long-stage');
-    $('#hero-showcase').after(motion);motion.after($('#task-proof'));$('#task-proof').after(long);long.after(tasks);tasks.after($('#more-demos'));$('#more-demos').after($('#method-details-container'));
+    $('#hero-showcase').after(motion);motion.after($('#method-details-container'));$('#method-details-container').after($('#task-proof'));$('#task-proof').after(long);long.after(tasks);tasks.after($('#more-demos'));
     $('#demos').hidden=!edit;
     $('#highlights').hidden=!edit;
     if(edit) {
