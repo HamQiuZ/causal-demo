@@ -912,3 +912,17 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 
 .task-deck .deck-card .preview-frame,.task-deck .deck-card .orbit-back { transition:box-shadow 150ms ease; }
 .task-deck.is-moving .deck-card .preview-frame,.task-deck.is-moving .deck-card .orbit-back { box-shadow:0 0 0 3px #fff,0 6px 14px #173c2820; }
+
+/* r047: keep the preview and full-length player centered at the same size. */
+#longform .longform-main,
+#long-stage .longform-main.has-film{display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px}
+#longform .longform-screen,
+#longform .longform-main.has-film .longform-screen{width:100%;max-width:1000px;grid-row:auto;overflow:hidden;background:#111}
+#longform .longform-screen video,
+#longform .longform-main.has-film .longform-screen video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:70vh;object-fit:contain;background:#111}
+#long-stage .longform-now{order:-1;align-self:center;margin:0;text-align:center}
+#long-stage .longform-now>span{font-size:clamp(32px,4.5vw,64px)}
+@media(max-width:700px){
+ #longform .longform-main,#long-stage .longform-main.has-film{padding:12px;gap:12px}
+ #longform .longform-chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}

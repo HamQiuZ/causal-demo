@@ -8,7 +8,7 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
-  const STATIC_DATA_VERSION = "r046";
+  const STATIC_DATA_VERSION = "r047";
   const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
   function watchMethodTeaser() {
@@ -418,7 +418,7 @@
     const source=board.panes.find(p=>p.id==='pane-compare-one-reference'),group=comparisonGroups().find(([id])=>id===comparisonImage)||comparisonGroups()[0];
     return {...source,id:'pane-compare-one-reference',mode:'compare',cols:3,title:'3 Modes',subtitle:'',collapsed:false,items:(group?.[1]||[]).sort((a,b)=>['Ref2VA','RefA2V','RefA2VA'].indexOf(a.task)-['Ref2VA','RefA2V','RefA2VA'].indexOf(b.task)).filter(i=>!board.hidden?.includes(i.id)).map(i=>({id:i.id,weight:i.default_weight,caption:'',label:'',comment:''}))};
   }
-  function comparisonShowcase(){const selector=`<div class="comparison-groups" aria-label="Choose a comparison example">${comparisonGroups().map(([id,rows],i)=>`<button data-comparison-image="${escape(id)}" aria-pressed="${id===comparisonImage}" aria-label="Example ${i+1}"><img loading="lazy" decoding="async" src="${escape(imageAsset(rows[0].poster))}" alt=""></button>`).join('')}</div>`;return paneHtml(comparisonPane(),1).replace('<p class="layout-compare-hint">',selector+'<p class="layout-compare-hint">').replace(/<p class="layout-compare-hint">Hover to preview[^<]*<\/p>/,'');}
+  function comparisonShowcase(){const selector=`<div class="comparison-groups" aria-label="Choose a comparison example">${comparisonGroups().map(([id,rows],i)=>`<button data-comparison-image="${escape(id)}" aria-pressed="${id===comparisonImage}" aria-label="Example ${i+1}"><img loading="lazy" decoding="async" src="${escape(imageAsset(rows[0].poster))}" alt=""></button>`).join('')}</div>`;return paneHtml(comparisonPane(),1).replace('</h2>','</h2><p class="overview-explanation realita-copy"><strong>3 Modes.</strong> Given a reference image, Realita supports audio–video generation from text, video generation driven by recorded speech, and audio–video generation from text and a reference voice. Driving speech supplies the spoken content; in the reference-voice setting, text specifies the new utterance and the audio reference conditions its vocal characteristics. The examples use the same reference image across all three settings.</p>').replace('<p class="layout-compare-hint">',selector+'<p class="layout-compare-hint">').replace(/<p class="layout-compare-hint">Hover to preview[^<]*<\/p>/,'');}
   let comparisonObserver=null,comparisonVisible=false;
   function watchInputVideos(){
     comparisonObserver?.disconnect();comparisonVisible=false;
@@ -597,7 +597,7 @@
     const panes=board.panes.filter(p=>p.id.startsWith('pane-action-'));
     const pane=panes.find(p=>p.id===actionChoice)||panes[0];if(!pane)return '';
     const chooser=motionChooser(panes,pane);
-    return `<article class="layout-pane motion-showcase" id="section-pane-action-1"><div class="section-heading"><div><h2 class="section-title">One Opening, Different Directions</h2></div></div>
+    return `<article class="layout-pane motion-showcase" id="section-pane-action-1"><div class="section-heading"><div><h2 class="section-title">One Opening, Different Directions</h2><p class="overview-explanation realita-copy"><strong>Prompt-switchable motion generation.</strong> Realita accepts successive motion prompts during continuous generation. We illustrate this capability with three continuations that share the same reference image and opening segment. Each continuation uses a different sequence of six motion prompts, allowing qualitative comparison of gestures, postures, and expressions under changing text conditions.</p></div></div>
       <div class="branch-film"><video controls playsinline preload="none" data-poster="${escape(imageAsset(siteAsset(actionAsset(pane.id)+'.jpg')))}" data-branch-film></video><button class="layout-play" data-action="branch-film-play" data-pane="${escape(pane.id)}" data-src="${siteAsset(actionAsset(pane.id)+'.mp4')}" aria-label="Play motion film">▶</button></div>
       ${chooser}
       <div class="branch-originals"><span>Originals</span>${pane.items.map((e,i)=>{const letter=String.fromCharCode(65+i);return `<button data-action="compare-open" data-pane="${escape(pane.id)}" data-item="${escape(e.id)}" aria-label="${escape(`Open original clip ${letter} and its prompts`)}">${letter} ↗</button>`;}).join('')}</div></article>`;
@@ -665,25 +665,34 @@
     let indexes=longIndexes();if(!indexes.length)return '<article id="longform"><p>No videos are currently selected.</p></article>';if(!indexes.includes(longChoice))longChoice=indexes[0];
     const d=longData();
     const unit=d.duration<300?1:60; const moments=d.times || [0,Math.floor(d.duration*.25/unit)*unit,Math.floor(d.duration*.5/unit)*unit,Math.max(0,Math.floor((d.duration-(unit===1?10:60))/unit)*unit)];
-    return `<article class="layout-pane longform-showcase" id="longform"><div class="section-heading"><div><h2 class="section-title">${escape(longTitle())}</h2></div></div>
+    return `<article class="layout-pane longform-showcase" id="longform"><div class="section-heading"><div><h2 class="section-title">${escape(longTitle())}</h2><p class="overview-explanation realita-copy"><strong>Long-horizon generation.</strong> We present a generated sequence lasting hours. An edited montage samples the opening, intermediate intervals, and final moments, showing subject appearance, scene layout, and motion at different stages of the rollout. The full sequence is also available.</p></div></div>
       <div class="longform-layout"><div class="longform-main ${d.chapter&&!longFull?'has-film':''}"><div class="longform-screen"><video controls muted loop preload="none" playsinline data-poster="${escape(d.poster)}" data-long-video></video></div>
       <div class="longform-now"><span>${escape(longDuration(d))}</span></div>
-      <div class="longform-footer"><button class="source-prompt-link" data-long-full>Watch full length ↗</button>${d.chapter?'':`<div class="longform-chapters" aria-label="Jump to a moment">${[...new Set(moments)].map(t=>`<button data-long-time="${t}">${timeLabel(t)} ↗</button>`).join('')}</div>`}<button class="source-prompt-link" data-long-open="${longChoice}">Original & prompts ↗</button></div></div>
-      ${d.chapter?chapterStrip(d):''}
+      </div>
+      ${d.chapter?chapterStrip(d):`<div class="longform-chapters" aria-label="Jump to a moment">${[...new Set(moments)].map(t=>`<button data-long-time="${t}">${timeLabel(t)}</button>`).join('')}</div>`}
       <div class="longform-index" role="group" aria-label="Choose a full-length video">${indexes.map(i=>{const x=longData(i);return `<button class="longform-choice" data-long-choice="${i}" aria-pressed="${i===longChoice}" aria-label="${escape(`${x.title}, ${longDuration(x)}`)}"><img src="${escape(x.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escape(longDuration(x))}</strong></span></button>`;}).join('')}</div></div></article>`;
   }
   function chapterStrip(d){
     const segs=d.chapter.segments,last=segs.length-1;
-    return `<div class="chapter-strip" role="group" aria-label="Chapters of this take">${segs.map((s,k)=>`<button type="button" class="chapter-card" aria-label="${escape(k===last?`Final moments, starts at ${timeLabel(s.src_start_s)}`:`Chapter ${k+1}, starts at ${timeLabel(s.src_start_s)}`)}" data-long-time="${Math.floor(s.src_start_s)}" data-chapter-out="${s.out_start_s}" data-chapter-end="${s.out_start_s+s.dur_s}"><strong>${timeLabel(s.src_start_s)}</strong><i class="chapter-bar" style="--pos:${(s.src_start_s/d.duration*100).toFixed(2)}%"></i></button>`).join('')}</div>`;
+    return `<div class="chapter-strip" role="group" aria-label="Chapters of this take">${segs.map((s,k)=>`<button type="button" class="chapter-card" aria-label="${escape(k===last?`Final moments, starts at ${timeLabel(s.src_start_s)}`:`Chapter ${k+1}, starts at ${timeLabel(s.src_start_s)}`)}" data-long-time="${s.src_start_s}" data-chapter-out="${s.out_start_s}" data-chapter-end="${s.out_start_s+s.dur_s}"><strong>${timeLabel(s.src_start_s)}</strong><i class="chapter-bar" style="--pos:${(s.src_start_s/d.duration*100).toFixed(2)}%"></i></button>`).join('')}</div>`;
   }
-  document.addEventListener('timeupdate',e=>{const v=e.target;if(!v.matches?.('[data-long-video]')||longFull)return;document.querySelectorAll('.chapter-card').forEach(c=>c.classList.toggle('is-now',v.currentTime>=+c.dataset.chapterOut&&v.currentTime<+c.dataset.chapterEnd));},true);
+  document.addEventListener('timeupdate',e=>{
+    const v=e.target;if(!v.matches?.('[data-long-video]'))return;
+    const cards=[...document.querySelectorAll('.chapter-card')];
+    cards.forEach((c,k)=>{
+      const start=+(longFull?c.dataset.longTime:c.dataset.chapterOut);
+      const end=longFull?+(cards[k+1]?.dataset.longTime??Infinity):+c.dataset.chapterEnd;
+      const active=v.currentTime>=start&&v.currentTime<end;
+      c.classList.toggle('is-now',active);c.setAttribute('aria-pressed',String(active));
+    });
+  },true);
   function watchLongVideo(){
     longObserver?.disconnect();longVisible=false;const section=$('#longform');if(edit||!section)return;
     longObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
       longVisible=entry.isIntersecting&&entry.intersectionRatio>=.15;
       const video=$('[data-long-video]',section);
-      if(!longVisible){if(video)unloadMedia(video);return;}
-      if(!longFull&&video&&!dialog.open){stopVideos();video.muted=true;video.loop=true;video.src=siteAsset(longData().preview_url);video.play().catch(()=>{});}
+      if(!longVisible){if(video){if(longFull)video.pause();else unloadMedia(video);}return;}
+      if(!longFull&&video&&!video.hasAttribute('src')&&!dialog.open){stopVideos();video.muted=true;video.loop=true;video.src=siteAsset(longData().preview_url);video.play().catch(()=>{});}
     }),{threshold:[0,.15]});longObserver.observe(section);
   }
   async function openLongOriginal(index) {
@@ -703,8 +712,18 @@
   }
   function playLong(seconds) {
     $('.longform-main')?.classList.remove('has-film');
-    const video=$('[data-long-video]');if(!longFull||!video.hasAttribute('src')){stopVideos();longFull=true;video.src=siteAsset(longData().src);}
-    video.loop=false;video.currentTime=Math.min(seconds,longData().duration-.1);video.muted=false;video.play().catch(()=>{});
+    const video=$('[data-long-video]');
+    // Replace the pending seek so a rapid second click wins during loading.
+    video.onloadedmetadata=null;
+    const seek=()=>{
+      if(!video.isConnected||!longFull)return;
+      video.currentTime=Math.min(seconds,(Number.isFinite(video.duration)?video.duration:longData().duration)-.1);
+    };
+    const loadOriginal=!longFull||!video.hasAttribute('src');
+    if(loadOriginal){stopVideos();longFull=true;video.src=siteAsset(longData().src);}
+    if(loadOriginal||video.readyState<1)video.onloadedmetadata=()=>{video.onloadedmetadata=null;seek();};
+    else seek();
+    video.loop=false;video.muted=false;video.play().catch(()=>{});
   }
   document.addEventListener('click',event=>{
     const step=event.target.closest('[data-deck-step]');if(step){stepDeck(Number(step.dataset.deckStep));return;}
@@ -713,7 +732,6 @@
     const motion=event.target.closest('[data-motion-choice]');if(motion){stopVideos();actionChoice=motion.dataset.motionChoice;$('#section-pane-action-1').outerHTML=actionShowcase();if(!edit)renderScenes();watchVideoPosters();return;}
     const original=event.target.closest('[data-long-open]');if(original){openLongOriginal(Number(original.dataset.longOpen));return;}
     const longer=event.target.closest('[data-long-choice]');if(longer){stopVideos();longFull=false;longChoice=Number(longer.dataset.longChoice);$('#longform').outerHTML=longShowcase();if(!edit)renderScenes();watchLongVideo();watchVideoPosters();return;}
-    if(event.target.closest('[data-long-full]')){playLong(0);return;}
     const time=event.target.closest('[data-long-time]');if(time){playLong(Number(time.dataset.longTime));return;}
   });
   setInterval(()=>{
