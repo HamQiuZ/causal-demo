@@ -8,6 +8,8 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
+  const STATIC_DATA_VERSION = "r042";
+  const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
   let board, library, byId, ringPosters = {}, optimizedImages = {}, edit = !staticSite && !window.LAYOUT_ARCHIVE && !new URLSearchParams(location.search).has("view"), drawerOpen = true;
   let selected = {}, drag = null, saveQueue = Promise.resolve(), activeCompare = null;
@@ -181,7 +183,7 @@
   function ensurePrompts(){
     if(!promptLoad){
       const url=staticSite?"data/prompts.json":window.LAYOUT_ARCHIVE?window.LAYOUT_ARCHIVE+"/prompts.json":"/assets/prompts-r022.json";
-      promptLoad=fetch(url).then(r=>{if(!r.ok)throw Error("Prompts unavailable");return r.json();}).then(data=>{promptOverrides=data||{};return true;})
+      promptLoad=fetch(staticSite ? versionedData(url) : url).then(r=>{if(!r.ok)throw Error("Prompts unavailable");return r.json();}).then(data=>{promptOverrides=data||{};return true;})
         .catch(()=>{promptLoad=null;return false;});
     }
     return promptLoad;
@@ -393,7 +395,7 @@
   let comparisonImage='more-b-18539109';
   function comparisonGroups(){
     const groups=new Map();library.filter(i=>i.id.startsWith('V-')).forEach(i=>{if(!groups.has(i.image_id))groups.set(i.image_id,[]);groups.get(i.image_id).push(i);});
-    return [...groups].filter(([id,rows])=>new Set(rows.map(i=>i.task)).size===3);
+    return [...groups].filter(([id,rows])=>new Set(rows.map(i=>i.task)).size===3&&!rows.every(i=>board.hidden?.includes(i.id)));
   }
   function comparisonPane(){
     const source=board.panes.find(p=>p.id==='pane-compare-one-reference'),group=comparisonGroups().find(([id])=>id===comparisonImage)||comparisonGroups()[0];
@@ -423,7 +425,7 @@
     watchRing();
     let nav=$('.section-float-nav');
     if(!nav){nav=document.createElement('nav');nav.className='section-float-nav';nav.setAttribute('aria-label','Page sections');document.body.append(nav);}
-    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['citation','Citation']];
+    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['more-demos','Gallery'],['citation','Citation']];
     nav.innerHTML=sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');updateSectionNav();
   }
   const ringPreview=document.createElement("video");
@@ -676,7 +678,7 @@
     const output=$('[data-long-prompts]',dialog);
     if(d.prompts_url){
       output.textContent='Loading prompts…';
-      try{const response=await fetch(d.prompts_url);if(!response.ok)throw Error(response.status);const data=await response.json();
+      try{const response=await fetch(staticSite ? versionedData(d.prompts_url) : d.prompts_url);if(!response.ok)throw Error(response.status);const data=await response.json();
         if(!output.isConnected)return;
         const global=data.global_prompt||data.prompt||data.global||'',segments=data.segments||data.motion_segments||data.motion_prompts||[];
         output.innerHTML=prompts({prompt:global,segments:segments.map(s=>({start_frame:s.start_frame||0,prompt:s.prompt||s.motion_prompt||''}))});
@@ -1146,13 +1148,13 @@
     drag = null;
   });
   document.addEventListener("dragend", () => { drag = null; });
-  Promise.all([fetch(staticSite ? "data/items.json" : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/items.json" : "/_layout/items.json").then(r => { if (!r.ok) throw Error("Items unavailable"); return r.json(); }),
-               fetch(staticSite ? "data/board.json" : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/board.json" : "/api/board").then(r => { if (!r.ok) throw Error("Board unavailable"); return r.json(); }),
-               fetch(staticSite ? "data/orbit-posters.json" : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/orbit-posters.json" : "/assets/r019-orbit-posters/manifest.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-               fetch(staticSite ? "data/ref2va-extra.json" : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/ref2va-extra.json" : "/assets/refa2v-extra-r022.json").then(r => r.ok ? r.json() : []).catch(() => []),
-               fetch(staticSite ? "data/longform-chapters.json" : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/longform-chapters.json" : "/assets/longform-r022/manifest.json").then(r => r.ok ? r.json() : []).catch(() => []),
+  Promise.all([fetch(staticSite ? versionedData("data/items.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/items.json" : "/_layout/items.json").then(r => { if (!r.ok) throw Error("Items unavailable"); return r.json(); }),
+               fetch(staticSite ? versionedData("data/board.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/board.json" : "/api/board").then(r => { if (!r.ok) throw Error("Board unavailable"); return r.json(); }),
+               fetch(staticSite ? versionedData("data/orbit-posters.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/orbit-posters.json" : "/assets/r019-orbit-posters/manifest.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+               fetch(staticSite ? versionedData("data/ref2va-extra.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/ref2va-extra.json" : "/assets/refa2v-extra-r022.json").then(r => r.ok ? r.json() : []).catch(() => []),
+               fetch(staticSite ? versionedData("data/longform-chapters.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/longform-chapters.json" : "/assets/longform-r022/manifest.json").then(r => r.ok ? r.json() : []).catch(() => []),
                staticSite ? Promise.resolve({}) : fetch(window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE+"/assets/optimized-r027/manifest.json" : "/assets/optimized-r027/manifest.json").then(r=>r.ok?r.json():{}).catch(()=>({})),
-               fetch(staticSite ? "data/task-audio.json" : "/assets/task-audio-r008.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))])
+               fetch(staticSite ? versionedData("data/task-audio.json") : "/assets/task-audio-r008.json").then(r => r.ok ? r.json() : {}).catch(() => ({}))])
     .then(([items, saved, posters, extras, chapters, optimized, audioMap]) => { optimizedImages=optimized||{}; audios=audioMap||{};
       longChapters = Object.fromEntries((chapters||[]).map(c => [c.take_id, c]));
       extraItems = (extras||[]).map(e => ({id:e.id,set:e.collection,task:e.task,image_id:e.reference_image,sample_id:e.sample_id,duration:e.duration,width:e.width,height:e.height,orientation:e.width>=e.height?'landscape':'portrait',weights:{[e.weight]:e.proxy_url},default_weight:e.weight,poster:e.poster,posters:{[e.weight]:e.poster},prompt:e.prompt||'',segments:e.segments||[],caption:'',status:e.review||'',reference_url:e.reference_image}));
@@ -1166,6 +1168,6 @@
         saved.longform = saved.longform?.filter(e => !hidden.has(e.id || e.item?.id));
       }
       board = saved; 
-ringPosters = posters; longChoice=Math.max(0,board.longform.findIndex(d=>d.id==='hourly-01')); render(); })
+ringPosters = posters; longChoice=Math.max(0,board.longform.findIndex(d=>d.id==='hourly-08')); render(); })
     .catch(error => { $("#layout-first").textContent = `Layout preview failed: ${error.message}`; });
 })();

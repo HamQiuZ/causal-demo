@@ -1,5 +1,52 @@
 [
   {
+    "take_id": "hourly-08",
+    "title": "Fairy-tale storyteller",
+    "duration_s": 3599.25,
+    "film_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/nTF7LIaCqHzygEkeetY_w.webm",
+    "film_poster": "media-small/hourly_08_chapter_poster_r037b.webp",
+    "segments": [
+      {
+        "src_start_s": 0.0,
+        "dur_s": 11.25,
+        "out_start_s": 0.0,
+        "card": 0
+      },
+      {
+        "src_start_s": 840.0,
+        "dur_s": 8.0,
+        "out_start_s": 11.25,
+        "card": 1
+      },
+      {
+        "src_start_s": 1740.0,
+        "dur_s": 8.0,
+        "out_start_s": 19.25,
+        "card": 2
+      },
+      {
+        "src_start_s": 2640.0,
+        "dur_s": 8.0,
+        "out_start_s": 27.25,
+        "card": 3
+      },
+      {
+        "src_start_s": 3589.25,
+        "dur_s": 10.0,
+        "out_start_s": 36.0,
+        "card": 3
+      }
+    ],
+    "full_url": "https://huggingface.co/keizez3/CausalGen/resolve/a67eb33a7998216b00fc5ba24e91746b5a11297b/media/hourly_08@1.web720.mp4",
+    "jumps": [
+      0.0,
+      840.0,
+      1740.0,
+      2640.0,
+      3589.25
+    ]
+  },
+  {
     "take_id": "hourly-01",
     "title": "Soft-light portrait",
     "duration_s": 6045.125,
@@ -231,6 +278,53 @@
       1800.0,
       2700.0,
       3606.25
+    ]
+  },
+  {
+    "take_id": "hourly-09",
+    "title": "Dramatic portrait",
+    "duration_s": 3579.417,
+    "film_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/TkP9jtN1tzBPKkgI2lvC6.webm",
+    "film_poster": "media-small/hourly_09_chapter_poster_r037b.webp",
+    "segments": [
+      {
+        "src_start_s": 0.0,
+        "dur_s": 11.25,
+        "out_start_s": 0.0,
+        "card": 0
+      },
+      {
+        "src_start_s": 840.0,
+        "dur_s": 8.0,
+        "out_start_s": 11.25,
+        "card": 1
+      },
+      {
+        "src_start_s": 1740.0,
+        "dur_s": 8.0,
+        "out_start_s": 19.25,
+        "card": 2
+      },
+      {
+        "src_start_s": 2640.0,
+        "dur_s": 8.0,
+        "out_start_s": 27.25,
+        "card": 3
+      },
+      {
+        "src_start_s": 3569.4166666666665,
+        "dur_s": 10.0,
+        "out_start_s": 36.0,
+        "card": 3
+      }
+    ],
+    "full_url": "https://huggingface.co/keizez3/CausalGen/resolve/5e997e8608c8f89e534e8cc6936cb114c4ce6a88/media/hourly_09@1.web720.mp4",
+    "jumps": [
+      0.0,
+      840.0,
+      1740.0,
+      2640.0,
+      3569.4166666666665
     ]
   }
 ]

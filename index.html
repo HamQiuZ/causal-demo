@@ -17,16 +17,16 @@
     <title>SenseNova-SekoTalk-H3 — Prompt-Switchable Audio-Video Generation</title>
     <link rel="preconnect" href="https://cdn-uploads.huggingface.co" crossorigin />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=r034" />
-    <link rel="stylesheet" href="layout.css?v=r040" />
-    <link rel="stylesheet" href="summary.css?v=r034" />
-    <script src="script.js?v=r030" defer></script>
-    <script src="hero-contours.js?v=r030" defer></script>
-    <script src="hero-speaker.js?v=r030" defer></script>
-    <script src="hero-flow.js?v=r030" defer></script>
-    <script src="static.js?v=r039"></script>
-    <script src="layout.js?v=r040" defer></script>
-    <script src="summary.js?v=r034" defer></script>
+    <link rel="stylesheet" href="styles.css?v=r042" />
+    <link rel="stylesheet" href="layout.css?v=r042" />
+    <link rel="stylesheet" href="summary.css?v=r042" />
+    <script src="script.js?v=r042" defer></script>
+    <script src="hero-contours.js?v=r042" defer></script>
+    <script src="hero-speaker.js?v=r042" defer></script>
+    <script src="hero-flow.js?v=r042" defer></script>
+    <script src="static.js?v=r042"></script>
+    <script src="layout.js?v=r042" defer></script>
+    <script src="summary.js?v=r042" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -130,7 +130,8 @@
               </dl>
             </article>
           </div>
-        <figure class="paper-figure overview-figure attention-figure" id="attention-mask" aria-labelledby="attention-title">
+        <!--
+<figure class="paper-figure overview-figure attention-figure" id="attention-mask" aria-labelledby="attention-title">
           <div class="attention-heading">
             <h4 id="attention-title">Attention mask</h4>
             <div class="mask-controls" role="group" aria-label="Highlight attention rows" hidden>
@@ -503,6 +504,7 @@
           </div>
           <figcaption><span>Example connections across two motion-prompt segments.</span><a class="attention-download" href="#full-attention" target="_blank" rel="noreferrer">Full-size figure <span aria-hidden="true">↗</span></a></figcaption>
         </figure>
+        -->
         </section>
       </section>
 
@@ -562,7 +564,7 @@
                 </summary>
                 <div class="feature-content">
                   <p>Motion prompts guide denoising and stay out of the clean-commit pass. Committed media KV remains reusable after each prompt switch.</p>
-                  <a class="text-link" href="#attention-mask">Explore the attention mask <span aria-hidden="true">↗</span></a>
+                  <!-- <a class="text-link" href="#attention-mask">Explore the attention mask <span aria-hidden="true">↗</span></a> -->
                 </div>
               </details>
             </article>
@@ -584,6 +586,7 @@
       </section>
 
       <section id="more-demos" class="section section-shell demo-library-section">
+        <div class="section-heading"><div><h2 class="section-title">Gallery</h2></div></div>
         <div id="layout-rest"></div>
       </section>
 

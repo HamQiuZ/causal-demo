@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "panes": [
     {
       "id": "pane-action-1",
@@ -1014,6 +1014,27 @@
   ],
   "longform": [
     {
+      "id": "hourly-08",
+      "title": "Fairy-tale storyteller",
+      "task": "RefA2V",
+      "language": "English",
+      "duration": 3599.25,
+      "src": "https://huggingface.co/keizez3/CausalGen/resolve/a67eb33a7998216b00fc5ba24e91746b5a11297b/media/hourly_08@1.web720.mp4",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/nTF7LIaCqHzygEkeetY_w.webm",
+      "poster": "media-small/hourly_08_poster_r037b.webp",
+      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/a67eb33a7998216b00fc5ba24e91746b5a11297b/media/hourly_08@1.web720.mp4",
+      "prompts_url": "data/prompts/hourly-08.json",
+      "reference_url": "/assets/longform-r007/hourly/hourly-08-reference.png",
+      "collection": "extended",
+      "times": [
+        0.0,
+        840.0,
+        1740.0,
+        2640.0,
+        3589.25
+      ]
+    },
+    {
       "id": "hourly-01",
       "title": "Soft-light portrait",
       "task": "RefA2V",
@@ -1116,10 +1137,34 @@
         2700.0,
         3606.25
       ]
+    },
+    {
+      "id": "hourly-09",
+      "title": "Dramatic portrait",
+      "task": "RefA2V",
+      "language": "English",
+      "duration": 3579.417,
+      "src": "https://huggingface.co/keizez3/CausalGen/resolve/5e997e8608c8f89e534e8cc6936cb114c4ce6a88/media/hourly_09@1.web720.mp4",
+      "preview_url": "https://cdn-uploads.huggingface.co/production/uploads/6877a1a3c38b08df75a8ff48/TkP9jtN1tzBPKkgI2lvC6.webm",
+      "poster": "media-small/hourly_09_poster_r037b.webp",
+      "original_url": "https://huggingface.co/keizez3/CausalGen/resolve/5e997e8608c8f89e534e8cc6936cb114c4ce6a88/media/hourly_09@1.web720.mp4",
+      "prompts_url": "data/prompts/hourly-09.json",
+      "reference_url": "/assets/longform-r007/hourly/hourly-09-reference.jpg",
+      "collection": "extended",
+      "times": [
+        0.0,
+        840.0,
+        1740.0,
+        2640.0,
+        3569.4166666666665
+      ]
     }
   ],
   "hidden": [
-    "R015-r005_wusong"
+    "R015-r005_wusong",
+    "V-portrait-14059670-ref2va",
+    "V-portrait-14059670-refa2v",
+    "V-portrait-14059670-refa2va"
   ],
   "showcase_order": [
     "D016",
@@ -1140,10 +1185,12 @@
     "R015-r005_div038"
   ],
   "longform_visible": [
+    "hourly-08",
     "hourly-01",
     "hourly-03",
     "hourly-04",
     "hourly-05",
-    "hourly-07"
+    "hourly-07",
+    "hourly-09"
   ]
 }

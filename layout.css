@@ -893,7 +893,19 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
 
 
 @media(min-width:1100px) {
- .longform-index { overflow-x:hidden; gap:8px; }
- .longform-choice { flex:1 1 0; min-width:0; box-sizing:border-box; }
+ .longform-index { overflow-x:hidden; gap:6px; }
+ .longform-choice { flex:1 1 0; min-width:0; box-sizing:border-box; gap:6px; padding:8px 6px; }
+ .longform-choice img { width:40px; height:52px; }
+ .longform-choice strong { font-size:11px; white-space:nowrap; }
  .longform-choice > span { min-width:0; }
+}
+
+@media (max-width:600px) {
+  #long-stage, #longform, #longform .longform-layout, #longform .longform-main, #longform .longform-screen, #longform .longform-footer, #longform .chapter-strip, #longform .longform-index { box-sizing:border-box; min-width:0; max-width:100%; }
+  #longform .longform-main, #longform .longform-screen, #longform .longform-footer, #longform .chapter-strip, #longform .longform-index { width:100%; }
+  #longform .longform-screen video { width:100%; max-width:100%; }
+  #longform .source-prompt-link { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+  #longform .chapter-strip { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  #longform .chapter-card { min-width:0; padding-inline:8px; }
+  #longform .chapter-card strong { white-space:normal; overflow-wrap:anywhere; }
 }
