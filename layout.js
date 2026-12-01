@@ -8,7 +8,7 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
-  const STATIC_DATA_VERSION = "r044";
+  const STATIC_DATA_VERSION = "r045";
   const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
   function watchMethodTeaser() {
@@ -254,7 +254,7 @@
     r.segs=r.segs.map((s,i)=>({...s,text:shared.length?split[i].filter(z=>!sharedSet.has(z)).join(' '):s.text}));
     const setup=shared.length?`<div class="pt-setup"><b>Every step</b><p>${fmtPrompt(displayText(shared.join(' ')))}</p></div>`:'';
     const segs=r.segs.map((s,i)=>{const alt=promptBlock(s.text);return `<li class="pt-seg" data-seg-t="${s.t}" tabindex="0" role="button" aria-label="Jump to ${fmtTime(s.t)}"><span class="pt-time">${fmtTime(s.t)}</span><div>${alt&&alt.shown==='Prompt in original language'?`<p class="pt-missing">Original-language segment</p>`:`<p>${fmtPrompt(alt?alt.shown:s.text)}</p>`}</div></li>`;}).join('');
-    const audio=entry.input_audio_url?`<button type="button" class="pt-chip pt-audio" data-audio-src="${escape(entry.input_audio_url)}">${icon('audio')}${item.task==='RefA2VA'?'Voice reference':'Driving speech'}</button><audio preload="none"></audio>`:item.task==='Ref2VA'?`<span class="pt-chip">${icon('voice')}Voice described in prompt</span>`:'';
+    const audio=entry.input_audio_url?`<button type="button" class="pt-chip pt-audio" data-audio-src="${escape(entry.input_audio_url)}">${icon('audio')}${item.task==='RefA2VA'?'Reference audio':'Driving speech'}</button><audio preload="none"></audio>`:item.task==='Ref2VA'?`<span class="pt-chip">${icon('voice')}Voice described in prompt</span>`:'';
     return `<div class="pt-panel task-${escape(item.task)}">
       <div class="pt-meta"><span class="pt-task">${escape(taskSpecs[item.task]?.[0]||fullTask(item.task))}</span><span class="pt-chip">${escape(duration(item))}</span>${audio}<button type="button" class="pt-chip pt-copy" data-copy-prompt="${copyId}">Copy prompts</button></div>
       <section class="pt-card"><h3>Scene</h3>${globalHtml(r.global)}</section>
@@ -393,7 +393,7 @@
     if (item.task === "Ref2VA") return `<div class="input-audio-compare"><span class="input-audio-label">Voice described in prompt</span></div>`;
     const entry = audios[id];
     if (!entry) return `<div class="input-audio-compare"><span class="input-audio-label">Audio unavailable</span></div>`;
-    const label = item.task === "RefA2V" ? "Driving speech" : "Voice reference";
+    const label = item.task === "RefA2V" ? "Driving speech" : "Reference audio";
     const src = staticSite ? (window.LAYOUT_URLS[entry.url] || entry.url) : entry.url;
     return `<div class="input-audio-compare" data-audio-src="${escape(src)}"><span class="input-audio-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-7v10m4-13v16m4-13v10m4-7v4"/></svg>${label}</span><div class="input-audio-controls"><button type="button" data-input-audio-toggle aria-label="Play ${label}">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Seek ${label}" data-input-audio-seek><small data-input-audio-time>0:00 / --:--</small><audio preload="none"></audio></div></div>`;
   };
@@ -416,7 +416,7 @@
   }
   function comparisonPane(){
     const source=board.panes.find(p=>p.id==='pane-compare-one-reference'),group=comparisonGroups().find(([id])=>id===comparisonImage)||comparisonGroups()[0];
-    return {...source,id:'pane-compare-one-reference',mode:'compare',cols:3,title:'One Character, Three Inputs',subtitle:'',collapsed:false,items:(group?.[1]||[]).sort((a,b)=>['Ref2VA','RefA2V','RefA2VA'].indexOf(a.task)-['Ref2VA','RefA2V','RefA2VA'].indexOf(b.task)).filter(i=>!board.hidden?.includes(i.id)).map(i=>({id:i.id,weight:i.default_weight,caption:'',label:'',comment:''}))};
+    return {...source,id:'pane-compare-one-reference',mode:'compare',cols:3,title:'3 Modes',subtitle:'',collapsed:false,items:(group?.[1]||[]).sort((a,b)=>['Ref2VA','RefA2V','RefA2VA'].indexOf(a.task)-['Ref2VA','RefA2V','RefA2VA'].indexOf(b.task)).filter(i=>!board.hidden?.includes(i.id)).map(i=>({id:i.id,weight:i.default_weight,caption:'',label:'',comment:''}))};
   }
   function comparisonShowcase(){const selector=`<div class="comparison-groups" aria-label="Choose a comparison example">${comparisonGroups().map(([id,rows],i)=>`<button data-comparison-image="${escape(id)}" aria-pressed="${id===comparisonImage}" aria-label="Example ${i+1}"><img loading="lazy" decoding="async" src="${escape(imageAsset(rows[0].poster))}" alt=""></button>`).join('')}</div>`;return paneHtml(comparisonPane(),1).replace('<p class="layout-compare-hint">',selector+'<p class="layout-compare-hint">').replace(/<p class="layout-compare-hint">Hover to preview[^<]*<\/p>/,'');}
   let comparisonObserver=null,comparisonVisible=false;
@@ -442,7 +442,7 @@
     watchRing();
     let nav=$('.section-float-nav');
     if(!nav){nav=document.createElement('nav');nav.className='section-float-nav';nav.setAttribute('aria-label','Page sections');document.body.append(nav);}
-    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Inputs'],['longform','Duration'],['more-demos','Gallery'],['citation','Citation']];
+    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Modes'],['longform','Duration'],['more-demos','Gallery'],['citation','Citation']];
     nav.innerHTML=sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');updateSectionNav();
   }
   const ringPreview=document.createElement("video");
@@ -528,7 +528,7 @@
     activeTask=id;
     document.querySelectorAll('.task-gallery-card').forEach(card=>card.classList.toggle('is-active',card.dataset.item===id));
     const info=$('.task-gallery-info');info.className=`firstlook-info task-gallery-info task-${item.task}`;
-    info.innerHTML=`<img loading="lazy" decoding="async" src="${escape(imageAsset(entry.reference_url||poster(entry,item)))}" alt="Reference image"><div><strong>${escape(shortTask(item.task))}</strong><small>${escape(duration(item))}</small><div class="firstlook-info-actions">${entry.input_audio_url?`<button type="button" data-audio-src="${escape(entry.input_audio_url)}">${item.task==="RefA2VA"?"▶ Voice reference":"▶ Input audio"}</button><audio preload="none"></audio>`:'<span>Voice described in prompt</span>'}<button type="button" data-action="compare-open" data-pane="pane-task-gallery" data-item="${escape(id)}">Full prompt ↗</button></div></div>`;
+    info.innerHTML=`<img loading="lazy" decoding="async" src="${escape(imageAsset(entry.reference_url||poster(entry,item)))}" alt="Reference image"><div><strong>${escape(shortTask(item.task))}</strong><small>${escape(duration(item))}</small><div class="firstlook-info-actions">${entry.input_audio_url?`<button type="button" data-audio-src="${escape(entry.input_audio_url)}">${item.task==="RefA2VA"?"▶ Reference audio":"▶ Input audio"}</button><audio preload="none"></audio>`:'<span>Voice described in prompt</span>'}<button type="button" data-action="compare-open" data-pane="pane-task-gallery" data-item="${escape(id)}">Full prompt ↗</button></div></div>`;
   }
   const icon = kind => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${({image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="M4 18l5-5 3 3 3-4 5 6"/>',audio:'<path d="M3 10v4m4-7v10m5-13v16m5-13v10m4-7v4"/>',voice:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0012 0M12 17v4m-4 0h8"/>',video:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>'})[kind]}</svg>`;
   const taskSpecs={RefA2VA:['Image + Voice → Video + Audio',['image','voice'],['video','audio']],Ref2VA:['Image → Video + Audio',['image'],['video','audio']],RefA2V:['Image + Audio → Video',['image','audio'],['video']]};
