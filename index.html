@@ -18,22 +18,22 @@
     <link rel="preconnect" href="https://cdn-uploads.huggingface.co" crossorigin />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
     <link rel="preload" as="image" href="assets/brand/sensenova-logo.webp" fetchpriority="high" />
-    <link rel="preload" as="fetch" crossorigin href="data/items.json?v=r045" />
-    <link rel="preload" as="fetch" crossorigin href="data/board.json?v=r045" />
-    <link rel="preload" as="fetch" crossorigin href="data/orbit-posters.json?v=r045" />
-    <link rel="preload" as="fetch" crossorigin href="data/ref2va-extra.json?v=r045" />
-    <link rel="preload" as="fetch" crossorigin href="data/longform-chapters.json?v=r045" />
-    <link rel="preload" as="fetch" crossorigin href="data/task-audio.json?v=r045" />
-    <link rel="stylesheet" href="styles.css?v=r045" />
-    <link rel="stylesheet" href="layout.css?v=r045" />
-    <link rel="stylesheet" href="summary.css?v=r045" />
-    <script src="script.js?v=r045" defer></script>
-    <script src="hero-contours.js?v=r045" defer></script>
-    <script src="hero-speaker.js?v=r045" defer></script>
-    <script src="hero-flow.js?v=r045" defer></script>
-    <script src="static.js?v=r045"></script>
-    <script src="layout.js?v=r045" defer></script>
-    <script src="summary.js?v=r045" defer></script>
+    <link rel="preload" as="fetch" crossorigin href="data/items.json?v=r046" />
+    <link rel="preload" as="fetch" crossorigin href="data/board.json?v=r046" />
+    <link rel="preload" as="fetch" crossorigin href="data/orbit-posters.json?v=r046" />
+    <link rel="preload" as="fetch" crossorigin href="data/ref2va-extra.json?v=r046" />
+    <link rel="preload" as="fetch" crossorigin href="data/longform-chapters.json?v=r046" />
+    <link rel="preload" as="fetch" crossorigin href="data/task-audio.json?v=r046" />
+    <link rel="stylesheet" href="styles.css?v=r046" />
+    <link rel="stylesheet" href="layout.css?v=r046" />
+    <link rel="stylesheet" href="summary.css?v=r046" />
+    <script src="script.js?v=r046" defer></script>
+    <script src="hero-contours.js?v=r046" defer></script>
+    <script src="hero-speaker.js?v=r046" defer></script>
+    <script src="hero-flow.js?v=r046" defer></script>
+    <script src="static.js?v=r046"></script>
+    <script src="layout.js?v=r046" defer></script>
+    <script src="summary.js?v=r046" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -118,16 +118,16 @@
         <section class="method-details" id="method-details" aria-labelledby="technical-title">
           <div class="section-heading"><div><h2 class="section-title" id="technical-title">How It Works</h2></div></div>
           <p class="method-lede">Realita-H3 follows changing motion prompts while generating continuous audio and video, preserving character and scene through reusable context.</p>
-          <a class="overview-thumbnail" href="assets/method-teaser.svg?v=r045" target="_blank" rel="noreferrer" aria-label="Open the full-size method overview">
-            <img data-src="assets/method-teaser.svg?v=r045" alt="Realita-H3 method overview" loading="lazy" decoding="async" />
-            <noscript><img src="assets/method-teaser.svg?v=r045" alt="Realita-H3 method overview" loading="lazy" decoding="async" /></noscript>
+          <a class="overview-thumbnail" href="assets/method-teaser.svg?v=r047" target="_blank" rel="noreferrer" aria-label="Open the full-size method overview">
+            <img data-src="assets/method-teaser.svg?v=r047" alt="Realita-H3 method overview" loading="lazy" decoding="async" />
+            <noscript><img src="assets/method-teaser.svg?v=r047" alt="Realita-H3 method overview" loading="lazy" decoding="async" /></noscript>
           </a>
           <div class="method-groups">
             <article class="method-group" aria-labelledby="training-title">
-              <div class="method-group-heading"><span aria-hidden="true">01</span><h4 id="training-title">Training</h4></div>
+              <div class="method-group-heading"><span aria-hidden="true">01</span><h4 id="training-title">Two-stage training</h4></div>
               <dl class="method-steps">
-                <div><dt>Causal SFT</dt><dd>MiniMax-H3 is adapted to chunk-wise audio-video generation with ground-truth clean history and a chunk-wise flow-matching objective.</dd></div>
-                <div><dt>Four-step distillation</dt><dd>Self-Gradient-Forcing distillation reduces inference to four denoising steps per chunk, preserving the causal architecture and prompt design.</dd></div>
+                <div><dt>Causal SFT</dt><dd>Flow matching with ground-truth history.</dd></div>
+                <div><dt>Self-Gradient-Forcing</dt><dd>Four-step distillation.</dd></div>
               </dl>
             </article>
             <article class="method-group" aria-labelledby="prompt-control-title">
@@ -154,7 +154,7 @@
               <p class="mask-view-description" id="mask-view-description" role="status" aria-live="polite">Clean media never attends to motion prompts.</p>
               <div class="mask-scroll" tabindex="0" role="region" aria-label="Attention matrix. Scroll horizontally on small screens.">
                 <table class="native-mask" aria-labelledby="mask-svg-title" aria-describedby="mask-svg-desc">
-                  <caption class="sr-only"><span id="mask-svg-title">Realita-H3 attention mask</span>. <span id="mask-svg-desc">Rows are queries; columns are keys. Filled cells indicate allowed attention. The 16 by 16 mask preserves the supplied connections across motion prompts MP0 and MP1. Clean media rows never attend to motion prompts or noisy media chunks.</span></caption>
+                  <caption class="sr-only"><span id="mask-svg-title">Realita-H3 attention mask</span>. <span id="mask-svg-desc">Rows are queries; columns are keys. Filled cells indicate allowed attention. The 16 by 16 mask preserves the supplied connections across motion-prompt rows. Clean media rows never attend to motion prompts or noisy media chunks.</span></caption>
                   <colgroup><col class="native-mask-query"></colgroup>
                   <colgroup span="2"></colgroup><colgroup span="7"></colgroup><colgroup span="7"></colgroup>
                   <thead>
