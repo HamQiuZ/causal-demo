@@ -17,16 +17,23 @@
     <title>SenseNova-SekoTalk-H3 — Prompt-Switchable Audio-Video Generation</title>
     <link rel="preconnect" href="https://cdn-uploads.huggingface.co" crossorigin />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=r042" />
-    <link rel="stylesheet" href="layout.css?v=r042" />
-    <link rel="stylesheet" href="summary.css?v=r042" />
-    <script src="script.js?v=r042" defer></script>
-    <script src="hero-contours.js?v=r042" defer></script>
-    <script src="hero-speaker.js?v=r042" defer></script>
-    <script src="hero-flow.js?v=r042" defer></script>
-    <script src="static.js?v=r042"></script>
-    <script src="layout.js?v=r042" defer></script>
-    <script src="summary.js?v=r042" defer></script>
+    <link rel="preload" as="image" href="assets/brand/sensenova-logo.webp" fetchpriority="high" />
+    <link rel="preload" as="fetch" crossorigin href="data/items.json?v=r043" />
+    <link rel="preload" as="fetch" crossorigin href="data/board.json?v=r043" />
+    <link rel="preload" as="fetch" crossorigin href="data/orbit-posters.json?v=r043" />
+    <link rel="preload" as="fetch" crossorigin href="data/ref2va-extra.json?v=r043" />
+    <link rel="preload" as="fetch" crossorigin href="data/longform-chapters.json?v=r043" />
+    <link rel="preload" as="fetch" crossorigin href="data/task-audio.json?v=r043" />
+    <link rel="stylesheet" href="styles.css?v=r043" />
+    <link rel="stylesheet" href="layout.css?v=r043" />
+    <link rel="stylesheet" href="summary.css?v=r043" />
+    <script src="script.js?v=r043" defer></script>
+    <script src="hero-contours.js?v=r043" defer></script>
+    <script src="hero-speaker.js?v=r043" defer></script>
+    <script src="hero-flow.js?v=r043" defer></script>
+    <script src="static.js?v=r043"></script>
+    <script src="layout.js?v=r043" defer></script>
+    <script src="summary.js?v=r043" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -36,7 +43,7 @@
     <header class="site-header" data-header>
       <div class="nav-shell">
         <a class="header-logos" href="#top" aria-label="SekoTalk-H3 home">
-          <img class="sensenova-logo" src="assets/brand/sensenova-logo.png" alt="SenseNova" />
+          <img class="sensenova-logo" src="assets/brand/sensenova-logo.webp" width="192" height="72" alt="SenseNova" fetchpriority="high" />
           <span class="wordmark">SekoTalk<span class="wordmark-tag">H3</span></span>
         </a>
       </div>
@@ -112,7 +119,8 @@
           <div class="section-heading"><div><h2 class="section-title" id="technical-title">How It Works</h2></div></div>
           <p class="method-lede">SekoTalk-H3 follows changing motion prompts while generating continuous audio and video, preserving character and scene through reusable context.</p>
           <a class="overview-thumbnail" href="assets/method-teaser.svg?v=r030" target="_blank" rel="noreferrer" aria-label="Open the full-size method overview">
-            <img src="assets/method-teaser.svg?v=r030" alt="SekoTalk-H3 method overview" loading="lazy" decoding="async" />
+            <img data-src="assets/method-teaser.svg?v=r030" alt="SekoTalk-H3 method overview" loading="lazy" decoding="async" />
+            <noscript><img src="assets/method-teaser.svg?v=r030" alt="SekoTalk-H3 method overview" loading="lazy" decoding="async" /></noscript>
           </a>
           <div class="method-groups">
             <article class="method-group" aria-labelledby="training-title">

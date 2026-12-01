@@ -909,3 +909,6 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
   #longform .chapter-card { min-width:0; padding-inline:8px; }
   #longform .chapter-card strong { white-space:normal; overflow-wrap:anywhere; }
 }
+
+.task-deck .deck-card .preview-frame,.task-deck .deck-card .orbit-back { transition:box-shadow 150ms ease; }
+.task-deck.is-moving .deck-card .preview-frame,.task-deck.is-moving .deck-card .orbit-back { box-shadow:0 0 0 3px #fff,0 6px 14px #173c2820; }
