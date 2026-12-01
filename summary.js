@@ -14,7 +14,7 @@
   ];
   const band = document.createElement("nav");
   band.className = "sum";
-  band.setAttribute("aria-label", "What SekoTalk-H3 does");
+  band.setAttribute("aria-label", "What Realita-H3 does");
   band.innerHTML = `<i class="sum-arrow" aria-hidden="true"></i><ol>${steps.map(([k, a, h]) =>
     `<li><a href="${h}"><span class="sum-ico">${icons[k]}</span><span class="sum-txt"><strong>${a}</strong></span></a></li>`).join("")}</ol>`;
   const arrow = band.firstElementChild, items = [...band.querySelectorAll("li")];
