@@ -8,7 +8,7 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
-  const STATIC_DATA_VERSION = "r047";
+  const STATIC_DATA_VERSION = "r048";
   const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
   function watchMethodTeaser() {
@@ -779,13 +779,10 @@
     const stage=(id)=>{let node=$(`#${id}`);if(!node){node=document.createElement('section');node.id=id;node.className='section section-shell';}return node;};
     const motion=stage('motion-stage'),long=stage('long-stage');
     $('#hero-showcase').after(motion);motion.after($('#method-details-container'));$('#method-details-container').after($('#task-proof'));$('#task-proof').after(long);long.after($('#more-demos'));
-    $('#demos').hidden=!edit;
-    $('#highlights').hidden=!edit;
     if(edit) {
       $("#task-proof").hidden=true;
       motion.hidden=long.hidden=true;
-      $("#layout-first").innerHTML = board.panes.slice(0,2).map((p,i)=>paneHtml(p,i)).join("");
-      $("#layout-rest").innerHTML = board.panes.slice(2).map((p,i)=>paneHtml(p,i+2)).join("");
+      $("#layout-rest").innerHTML = board.panes.map((p,i)=>paneHtml(p,i)).join("");
     } else {
       motion.hidden=long.hidden=false;
       $('#task-proof').hidden=false;
@@ -1204,5 +1201,5 @@
       }
       board = saved; 
 ringPosters = posters; longChoice=Math.max(0,board.longform.findIndex(d=>d.id==='hourly-08')); render(); })
-    .catch(error => { $("#layout-first").textContent = `Layout preview failed: ${error.message}`; });
+    .catch(error => { $("#preview").textContent = `Layout preview failed: ${error.message}`; });
 })();

@@ -18,22 +18,22 @@
     <link rel="preconnect" href="https://cdn-uploads.huggingface.co" crossorigin />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
     <link rel="preload" as="image" href="assets/brand/sensenova-logo.webp" fetchpriority="high" />
-    <link rel="preload" as="fetch" crossorigin href="data/items.json?v=r047" />
-    <link rel="preload" as="fetch" crossorigin href="data/board.json?v=r047" />
-    <link rel="preload" as="fetch" crossorigin href="data/orbit-posters.json?v=r047" />
-    <link rel="preload" as="fetch" crossorigin href="data/ref2va-extra.json?v=r047" />
-    <link rel="preload" as="fetch" crossorigin href="data/longform-chapters.json?v=r047" />
-    <link rel="preload" as="fetch" crossorigin href="data/task-audio.json?v=r047" />
-    <link rel="stylesheet" href="styles.css?v=r047" />
-    <link rel="stylesheet" href="layout.css?v=r047" />
-    <link rel="stylesheet" href="summary.css?v=r047" />
-    <script src="script.js?v=r047" defer></script>
-    <script src="hero-contours.js?v=r047" defer></script>
-    <script src="hero-speaker.js?v=r047" defer></script>
-    <script src="hero-flow.js?v=r047" defer></script>
-    <script src="static.js?v=r047"></script>
-    <script src="layout.js?v=r047" defer></script>
-    <script src="summary.js?v=r047" defer></script>
+    <link rel="preload" as="fetch" crossorigin href="data/items.json?v=r048" />
+    <link rel="preload" as="fetch" crossorigin href="data/board.json?v=r048" />
+    <link rel="preload" as="fetch" crossorigin href="data/orbit-posters.json?v=r048" />
+    <link rel="preload" as="fetch" crossorigin href="data/ref2va-extra.json?v=r048" />
+    <link rel="preload" as="fetch" crossorigin href="data/longform-chapters.json?v=r048" />
+    <link rel="preload" as="fetch" crossorigin href="data/task-audio.json?v=r048" />
+    <link rel="stylesheet" href="styles.css?v=r048" />
+    <link rel="stylesheet" href="layout.css?v=r048" />
+    <link rel="stylesheet" href="summary.css?v=r048" />
+    <script src="script.js?v=r048" defer></script>
+    <script src="hero-contours.js?v=r048" defer></script>
+    <script src="hero-speaker.js?v=r048" defer></script>
+    <script src="hero-flow.js?v=r048" defer></script>
+    <script src="static.js?v=r048"></script>
+    <script src="layout.js?v=r048" defer></script>
+    <script src="summary.js?v=r048" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -514,83 +514,6 @@
         </figure>
         -->
         </section>
-      </section>
-
-      <section id="demos" class="section section-shell" hidden>
-        <div id="layout-first"></div>
-      </section>
-
-      <section id="highlights" class="section feature-section" hidden>
-        <div class="section-shell">
-          <div class="section-heading reveal"><div><p class="section-kicker">Designed for Continuity</p><h2 class="section-title">Key Features</h2></div><p>Fine-grained motion control in one audio-video framework.</p></div>
-          <div class="feature-stack">
-            <article class="feature-row reveal">
-              <details class="feature-detail">
-                <summary>
-                  <span class="feature-index">01 / EFFICIENT GENERATION</span>
-                  <h3>Four steps. Every chunk.</h3>
-                  <span class="feature-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="feature-content">
-                  <p>Self-Gradient-Forcing distillation generates each audio-video chunk in four denoising steps while reusing the accumulated causal history.</p>
-                  <div class="step-illustration" role="img" aria-label="Four successive denoising steps, from noise to a clean chunk"><span>01</span><i></i><span>02</span><i></i><span>03</span><i></i><span>04</span></div>
-                </div>
-              </details>
-            </article>
-            <article class="feature-row reveal">
-              <details class="feature-detail">
-                <summary>
-                  <span class="feature-index">02 / FLEXIBLE CONDITIONING</span>
-                  <h3>Three modes. One framework.</h3>
-                  <span class="feature-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="feature-content">
-                  <dl class="task-modes"><div><dt>Reference Image → Video and Audio</dt><dd>Reference image → video + audio</dd></div><div><dt>Reference Image and Audio → Video</dt><dd>Target audio → video; VAE-reconstructed audio</dd></div><div><dt>Reference Image and Reference Audio → Video and Audio</dt><dd>Reference audio → target video + audio</dd></div></dl>
-                  <p class="feature-footnote">All three modes use a reference image.</p>
-                </div>
-              </details>
-            </article>
-            <article class="feature-row reveal">
-              <details class="feature-detail">
-                <summary>
-                  <span class="feature-index">03 / LONG-FORM GENERATION</span>
-                  <h3>A consistent world. Evolving behavior.</h3>
-                  <span class="feature-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="feature-content">
-                  <p>A persistent global prompt anchors the subject, appearance, and scene. Segment-level motion prompts change local behavior without redefining that world.</p>
-                  <div class="continuity-illustration" aria-label="Global context persists across three changing motion segments"><div class="context-track">GLOBAL CONTEXT <span>Identity · scene · style</span></div><div class="motion-track"><span>Speak calmly</span><span>Gesture</span><span>Relax</span></div><div class="chunk-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Continuous audio-video chunks <span aria-hidden="true">→</span></p></div>
-                </div>
-              </details>
-            </article>
-            <article class="feature-row reveal">
-              <details class="feature-detail">
-                <summary>
-                  <span class="feature-index">04 / REUSABLE HISTORY</span>
-                  <h3>Switch the prompt. Keep the history.</h3>
-                  <span class="feature-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="feature-content">
-                  <p>Motion prompts guide denoising and stay out of the clean-commit pass. Committed media KV remains reusable after each prompt switch.</p>
-                  <!-- <a class="text-link" href="#attention-mask">Explore the attention mask <span aria-hidden="true">↗</span></a> -->
-                </div>
-              </details>
-            </article>
-            <article class="feature-row reveal">
-              <details class="feature-detail">
-                <summary>
-                  <span class="feature-index">05 / PRECISE MOTION CONTROL</span>
-                  <h3>New instructions, right on cue.</h3>
-                  <span class="feature-toggle" aria-hidden="true"></span>
-                </summary>
-                <div class="feature-content">
-                  <p>Ordered motion prompts become active at chunk-aligned segment boundaries, guiding local behavior while preserving visual and motion continuity.</p>
-                  <div class="switch-illustration" aria-label="Prompt zero changes to prompt one at a chunk boundary"><span>Prompt 0</span><i>Switch boundary</i><span>Prompt 1</span></div>
-                </div>
-              </details>
-            </article>
-          </div>
-        </div>
       </section>
 
       <section id="more-demos" class="section section-shell demo-library-section">
