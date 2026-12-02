@@ -8,26 +8,9 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
-  const STATIC_DATA_VERSION = "r048";
+  const STATIC_DATA_VERSION = "r050";
   const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
-  function watchMethodTeaser() {
-    const teaser = $('.overview-thumbnail img[data-src]');
-    if (!teaser || teaser.hasAttribute('src')) return;
-    if (!('IntersectionObserver' in window)) { teaser.src = teaser.dataset.src; return; }
-    if (teaser.dataset.observing) return;
-    teaser.dataset.observing = 'true';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        const rect = teaser.getBoundingClientRect();
-        if (rect.top > innerHeight + 800 || rect.bottom < -800) return;
-        teaser.src = teaser.dataset.src;
-        observer.disconnect();
-      }, {rootMargin: '800px 0px'});
-      observer.observe(teaser);
-    }));
-  }
   let board, library, byId, ringPosters = {}, optimizedImages = {}, edit = !staticSite && !window.LAYOUT_ARCHIVE && !new URLSearchParams(location.search).has("view"), drawerOpen = true;
   let selected = {}, drag = null, saveQueue = Promise.resolve(), activeCompare = null;
   const originalPrompts = new Map();
@@ -200,7 +183,7 @@
   function ensurePrompts(){
     if(!promptLoad){
       const url=staticSite?"data/prompts.json":window.LAYOUT_ARCHIVE?window.LAYOUT_ARCHIVE+"/prompts.json":"/assets/prompts-r022.json";
-      promptLoad=fetch(staticSite ? versionedData(url) : url).then(r=>{if(!r.ok)throw Error("Prompts unavailable");return r.json();}).then(data=>{promptOverrides=data||{};return true;})
+      promptLoad=(staticSite ? Promise.all([loadJSON(versionedData(url)), loadJSON(versionedData("data/item-details.json"))]).then(([overrides, details])=>{Object.entries(details).forEach(([id, fields])=>{if(byId[id])Object.assign(byId[id],fields);});return {ok:true,json:()=>overrides};}) : fetch(url)).then(r=>{if(!r.ok)throw Error("Prompts unavailable");return r.json();}).then(data=>{promptOverrides=data||{};return true;})
         .catch(()=>{promptLoad=null;return false;});
     }
     return promptLoad;
@@ -392,7 +375,7 @@
     if (edit || pane.id !== "pane-compare-one-reference") return "";
     if (item.task === "Ref2VA") return `<div class="input-audio-compare"><span class="input-audio-label">Voice described in prompt</span></div>`;
     const entry = audios[id];
-    if (!entry) return `<div class="input-audio-compare"><span class="input-audio-label">Audio unavailable</span></div>`;
+    if (!entry) return `<div class="input-audio-compare" data-pending-audio="${escape(id)}"><span class="input-audio-label">${audioState==='loading'?'Loading audio…':'Audio unavailable'}</span>${audioState==='error'?'<button type="button" data-retry-part="audio">Retry audio</button>':''}</div>`;
     const label = item.task === "RefA2V" ? "Driving speech" : "Reference audio";
     const src = staticSite ? (window.LAYOUT_URLS[entry.url] || entry.url) : entry.url;
     return `<div class="input-audio-compare" data-audio-src="${escape(src)}"><span class="input-audio-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4m4-7v10m4-13v16m4-13v10m4-7v4"/></svg>${label}</span><div class="input-audio-controls"><button type="button" data-input-audio-toggle aria-label="Play ${label}">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Seek ${label}" data-input-audio-seek><small data-input-audio-time>0:00 / --:--</small><audio preload="none"></audio></div></div>`;
@@ -787,12 +770,11 @@
       motion.hidden=long.hidden=false;
       $('#task-proof').hidden=false;
       $('#task-proof').innerHTML=comparisonShowcase();
-      motion.innerHTML=actionShowcase();long.innerHTML=longShowcase();
+      motion.innerHTML=actionShowcase();long.innerHTML=chaptersReady?longShowcase():'<article id="longform"><h2 class="section-title">Minutes to Hours</h2><p role="status">Loading chapters…</p></article>';
       renderScenes();
     }
     renderDrawer();
     renderPreview();
-    watchMethodTeaser();
     watchInputVideos();
     watchLongVideo();
     watchVideoPosters();
@@ -1180,7 +1162,42 @@
     drag = null;
   });
   document.addEventListener("dragend", () => { drag = null; });
-  Promise.all([fetch(staticSite ? versionedData("data/items.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/items.json" : "/_layout/items.json").then(r => { if (!r.ok) throw Error("Items unavailable"); return r.json(); }),
+  let audioState=staticSite?'loading':'ready', chaptersReady=!staticSite;
+  async function loadJSON(url) {
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    try { const response=await fetch(url,{signal:controller.signal});if(!response.ok)throw Error(`HTTP ${response.status}`);return await response.json(); }
+    finally {clearTimeout(timer);}
+  }
+  async function loadPart(part) {
+    if(part==='audio')audioState='loading';
+    try {
+      const data=await loadJSON(versionedData(part==='audio'?'data/task-audio.json':'data/longform-chapters.json'));
+      if(part==='audio'){audios=data;audioState='ready';}
+      else {longChapters=Object.fromEntries(data.map(c=>[c.take_id,c]));chaptersReady=true;}
+    } catch(error) {
+      if(part==='audio')audioState='error';
+      else {$('#long-stage').innerHTML='<article id="longform"><h2 class="section-title">Minutes to Hours</h2><p role="status">Chapters could not be loaded.</p><button type="button" data-retry-part="chapters">Retry chapters</button></article>';return;}
+    }
+    if(part==='audio')document.querySelectorAll('[data-pending-audio]').forEach(box=>{const id=box.dataset.pendingAudio;if(byId[id])box.outerHTML=audioBox({id:'pane-compare-one-reference'},byId[id],id);});
+    else {$('#long-stage').innerHTML=longShowcase();watchLongVideo();watchVideoPosters();}
+  }
+  document.addEventListener('click',event=>{const b=event.target.closest('[data-retry-part]');if(b){b.disabled=true;loadPart(b.dataset.retryPart);}if(event.target.closest('[data-retry-showcase]'))startShowcase();});
+  async function startShowcase() {
+    $('#preview').innerHTML='<p role="status">Loading examples…</p>';
+    try {
+      const data=await loadJSON(versionedData('data/showcase.json'));
+      library=data.items;byId=Object.fromEntries(library.map(i=>[i.id,i]));board=data.board;ringPosters=data.posters;extraItems=data.extras;
+      const hidden=new Set(board.hidden||[]);
+      board.preview_groups?.forEach(g=>g.items=g.items.filter(e=>!hidden.has(e.id)));
+      board.panes?.forEach(p=>p.items=p.items.filter(e=>!hidden.has(e.id)));
+      board.preview_groups=board.preview_groups?.filter(g=>g.items.length);board.panes=board.panes?.filter(p=>p.items.length);
+      board.longform=board.longform?.filter(e=>!hidden.has(e.id||e.item?.id));
+      longChoice=Math.max(0,board.longform.findIndex(d=>d.id==='hourly-08'));render();
+      loadPart('audio');loadPart('chapters');
+    } catch(error) {$('#preview').innerHTML='<p role="status">Examples could not be loaded.</p><button type="button" data-retry-showcase>Retry examples</button>';}
+  }
+  if(staticSite)startShowcase();
+  else Promise.all([fetch(staticSite ? versionedData("data/items.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/items.json" : "/_layout/items.json").then(r => { if (!r.ok) throw Error("Items unavailable"); return r.json(); }),
                fetch(staticSite ? versionedData("data/board.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/board.json" : "/api/board").then(r => { if (!r.ok) throw Error("Board unavailable"); return r.json(); }),
                fetch(staticSite ? versionedData("data/orbit-posters.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/orbit-posters.json" : "/assets/r019-orbit-posters/manifest.json").then(r => r.ok ? r.json() : {}).catch(() => ({})),
                fetch(staticSite ? versionedData("data/ref2va-extra.json") : window.LAYOUT_ARCHIVE ? window.LAYOUT_ARCHIVE + "/ref2va-extra.json" : "/assets/refa2v-extra-r022.json").then(r => r.ok ? r.json() : []).catch(() => []),
