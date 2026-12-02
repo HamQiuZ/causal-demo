@@ -292,12 +292,12 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .method-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 42px; }
 .method-heading h3 { font-size: clamp(32px, 3.2vw, 46px); font-weight: 600; letter-spacing: -.05em; line-height: 1.12; }
 .method-heading > p { max-width: 355px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.method-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 6vw, 85px); }
+.method-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .method-group { min-width: 0; }
 .method-group-heading { display: flex; align-items: center; gap: 12px; padding-top: 15px; border-top: 1px solid #bcc8bf; }
 .method-group-heading > span { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
 .method-group-heading h4 { color: var(--green); font-size: 19px; font-weight: 580; letter-spacing: -.02em; }
-.method-steps { display: grid; gap: 34px; margin: 28px 0 0; }
+.method-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin: 20px 0 0; }
 .method-steps dt { font-size: 18px; font-weight: 550; letter-spacing: -.02em; line-height: 1.35; }
 .method-steps dd { max-width: none; margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.72; text-wrap: pretty; }
 .attention-figure { margin: 62px 0 0; padding: 30px; border: 1px solid var(--line); background: #fff; border-radius: 12px; scroll-margin-top: 24px; }
@@ -402,8 +402,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   .method-details { margin-top: 64px; scroll-margin-top: 16px; }
   .method-heading { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 34px; }
   .method-heading h3 { font-size: 32px; }
-  .method-groups { grid-template-columns: 1fr; gap: 44px; }
-  .method-steps { gap: 30px; }
+  .method-groups { grid-template-columns: 1fr; gap: 28px; }
+  .method-steps { grid-template-columns: 1fr; gap: 20px; }
   .method-steps dd { font-size: 15px; }
   .attention-figure { margin-top: 50px; padding: 18px; border-radius: 12px; scroll-margin-top: 16px; }
   .attention-introduction { margin-top: 18px; }
