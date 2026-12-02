@@ -8,7 +8,7 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
-  const STATIC_DATA_VERSION = "r050";
+  const STATIC_DATA_VERSION = "r051";
   const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
   let board, library, byId, ringPosters = {}, optimizedImages = {}, edit = !staticSite && !window.LAYOUT_ARCHIVE && !new URLSearchParams(location.search).has("view"), drawerOpen = true;
@@ -635,10 +635,9 @@
     const data=board.longform[index],e=data.item,i=e&&byId[e.id],ch=longChapters[data.id];
     return {...data,...(ch?{preview_url:ch.film_url,chapter:ch}:{}),src:i?i.weights[e.weight]:data.src,poster:i?poster(e,i):imageAsset(data.poster),duration:i?i.duration:data.duration,task:i?i.task:data.task};
   }
-  const timeLabel=seconds=>`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
   const longTitle = () => `Minutes to Hours${new Set(longIndexes().map(i => longData(i).language).filter(Boolean)).size > 1 ? ", Across Languages" : ""}`;
   const longDuration = d => d.duration <= 3660 ? `${d.duration >= 3600 ? 60 : Math.round(d.duration/60)} min` : `${Math.floor(d.duration/3600)} h ${Math.floor(d.duration%3600/60)} min`;
-  let longFull=false,longVisible=false,longObserver=null;
+  let longVisible=false,longObserver=null;
   function longIndexes() {
     const visible=board.longform_visible||[];
     return board.longform.map((_,i)=>i).filter(i=>!visible.length||visible.includes(longData(i).id));
@@ -647,75 +646,27 @@
     if(!board.longform.length)return '<article id="longform"><p>No videos are currently selected.</p></article>';
     let indexes=longIndexes();if(!indexes.length)return '<article id="longform"><p>No videos are currently selected.</p></article>';if(!indexes.includes(longChoice))longChoice=indexes[0];
     const d=longData();
-    const unit=d.duration<300?1:60; const moments=d.times || [0,Math.floor(d.duration*.25/unit)*unit,Math.floor(d.duration*.5/unit)*unit,Math.max(0,Math.floor((d.duration-(unit===1?10:60))/unit)*unit)];
-    return `<article class="layout-pane longform-showcase" id="longform"><div class="section-heading"><div><h2 class="section-title">${escape(longTitle())}</h2><p class="overview-explanation realita-copy"><strong>Long-horizon generation.</strong> We present a generated sequence lasting hours. An edited montage samples the opening, intermediate intervals, and final moments, showing subject appearance, scene layout, and motion at different stages of the rollout. The full sequence is also available.</p></div></div>
-      <div class="longform-layout"><div class="longform-main ${d.chapter&&!longFull?'has-film':''}"><div class="longform-screen"><video controls muted loop preload="none" playsinline data-poster="${escape(d.poster)}" data-long-video></video></div>
+    return `<article class="layout-pane longform-showcase" id="longform"><div class="section-heading"><div><h2 class="section-title">${escape(longTitle())}</h2><p class="overview-explanation realita-copy"><strong>Long-horizon generation.</strong> We present a generated sequence lasting hours. An edited montage samples the opening, intermediate intervals, and final moments, showing subject appearance, scene layout, and motion at different stages of the rollout.</p></div></div>
+      <div class="longform-layout"><div class="longform-main ${d.chapter?'has-film':''}"><div class="longform-screen"><video controls muted loop preload="none" playsinline data-poster="${escape(d.poster)}" data-long-video></video></div>
       <div class="longform-now"><span>${escape(longDuration(d))}</span></div>
       </div>
-      ${d.chapter?chapterStrip(d):`<div class="longform-chapters" aria-label="Jump to a moment">${[...new Set(moments)].map(t=>`<button data-long-time="${t}">${timeLabel(t)}</button>`).join('')}</div>`}
-      <div class="longform-index" role="group" aria-label="Choose a full-length video">${indexes.map(i=>{const x=longData(i);return `<button class="longform-choice" data-long-choice="${i}" aria-pressed="${i===longChoice}" aria-label="${escape(`${x.title}, ${longDuration(x)}`)}"><img src="${escape(x.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escape(longDuration(x))}</strong></span></button>`;}).join('')}</div></div></article>`;
+      <div class="longform-index" role="group" aria-label="Choose a long-generation preview">${indexes.map(i=>{const x=longData(i);return `<button class="longform-choice" data-long-choice="${i}" aria-pressed="${i===longChoice}" aria-label="${escape(`${x.title}, ${longDuration(x)}`)}"><img src="${escape(x.poster)}" alt="" loading="lazy" decoding="async"><span><strong>${escape(longDuration(x))}</strong></span></button>`;}).join('')}</div></div></article>`;
   }
-  function chapterStrip(d){
-    const segs=d.chapter.segments,last=segs.length-1;
-    return `<div class="chapter-strip" role="group" aria-label="Chapters of this take">${segs.map((s,k)=>`<button type="button" class="chapter-card" aria-label="${escape(k===last?`Final moments, starts at ${timeLabel(s.src_start_s)}`:`Chapter ${k+1}, starts at ${timeLabel(s.src_start_s)}`)}" data-long-time="${s.src_start_s}" data-chapter-out="${s.out_start_s}" data-chapter-end="${s.out_start_s+s.dur_s}"><strong>${timeLabel(s.src_start_s)}</strong><i class="chapter-bar" style="--pos:${(s.src_start_s/d.duration*100).toFixed(2)}%"></i></button>`).join('')}</div>`;
-  }
-  document.addEventListener('timeupdate',e=>{
-    const v=e.target;if(!v.matches?.('[data-long-video]'))return;
-    const cards=[...document.querySelectorAll('.chapter-card')];
-    cards.forEach((c,k)=>{
-      const start=+(longFull?c.dataset.longTime:c.dataset.chapterOut);
-      const end=longFull?+(cards[k+1]?.dataset.longTime??Infinity):+c.dataset.chapterEnd;
-      const active=v.currentTime>=start&&v.currentTime<end;
-      c.classList.toggle('is-now',active);c.setAttribute('aria-pressed',String(active));
-    });
-  },true);
   function watchLongVideo(){
     longObserver?.disconnect();longVisible=false;const section=$('#longform');if(edit||!section)return;
     longObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
       longVisible=entry.isIntersecting&&entry.intersectionRatio>=.15;
       const video=$('[data-long-video]',section);
-      if(!longVisible){if(video){if(longFull)video.pause();else unloadMedia(video);}return;}
-      if(!longFull&&video&&!video.hasAttribute('src')&&!dialog.open){stopVideos();video.muted=true;video.loop=true;video.src=siteAsset(longData().preview_url);video.play().catch(()=>{});}
+      if(!longVisible){if(video)unloadMedia(video);return;}
+      if(video&&!video.hasAttribute('src')&&!dialog.open){stopVideos();video.muted=true;video.loop=true;video.src=siteAsset(longData().preview_url);video.play().catch(()=>{});}
     }),{threshold:[0,.15]});longObserver.observe(section);
-  }
-  async function openLongOriginal(index) {
-    const d=longData(index);if(d.item){openCompare(paneById('longform-items'),d.item.id);return;}
-    stopVideos();
-    dialog.innerHTML=`<div class="layout-dialog-header"><h2>${escape(d.title)} · ${escape(longDuration(d))}</h2><button type="button" data-action="compare-close" aria-label="Close player">Close ✕</button></div><div class="layout-player"><video controls playsinline preload="none" poster="${escape(d.poster)}" data-long-original></video></div><p class="longform-task">${escape(fullTask(d.task))}</p><div data-long-prompts></div>`;
-    dialog.showModal();const video=$('video',dialog);video.src=d.original_url||d.src;video.play().catch(()=>{});
-    const output=$('[data-long-prompts]',dialog);
-    if(d.prompts_url){
-      output.textContent='Loading prompts…';
-      try{const response=await fetch(staticSite ? versionedData(d.prompts_url) : d.prompts_url);if(!response.ok)throw Error(response.status);const data=await response.json();
-        if(!output.isConnected)return;
-        const global=data.global_prompt||data.prompt||data.global||'',segments=data.segments||data.motion_segments||data.motion_prompts||[];
-        output.innerHTML=prompts({prompt:global,segments:segments.map(s=>({start_frame:s.start_frame||0,prompt:s.prompt||s.motion_prompt||''}))});
-      }catch{if(output.isConnected)output.textContent='The original video is available. Prompt details could not be loaded.';}
-    }
-  }
-  function playLong(seconds) {
-    $('.longform-main')?.classList.remove('has-film');
-    const video=$('[data-long-video]');
-    // Replace the pending seek so a rapid second click wins during loading.
-    video.onloadedmetadata=null;
-    const seek=()=>{
-      if(!video.isConnected||!longFull)return;
-      video.currentTime=Math.min(seconds,(Number.isFinite(video.duration)?video.duration:longData().duration)-.1);
-    };
-    const loadOriginal=!longFull||!video.hasAttribute('src');
-    if(loadOriginal){stopVideos();longFull=true;video.src=siteAsset(longData().src);}
-    if(loadOriginal||video.readyState<1)video.onloadedmetadata=()=>{video.onloadedmetadata=null;seek();};
-    else seek();
-    video.loop=false;video.muted=false;video.play().catch(()=>{});
   }
   document.addEventListener('click',event=>{
     const step=event.target.closest('[data-deck-step]');if(step){stepDeck(Number(step.dataset.deckStep));return;}
     const first=event.target.closest('.deck-card');if(first){const index=Number(first.dataset.deckIndex);if(index!==previewIndex){stopVideos();previewIndex=index;positionDeck();}else openCompare(paneById('preview-tasks'),first.dataset.item);return;}
     const taskCard=event.target.closest('.task-gallery-card');if(taskCard){showTaskInfo(taskCard.dataset.item);openCompare(paneById('pane-task-gallery'),taskCard.dataset.item);return;}
     const motion=event.target.closest('[data-motion-choice]');if(motion){stopVideos();actionChoice=motion.dataset.motionChoice;$('#section-pane-action-1').outerHTML=actionShowcase();if(!edit)renderScenes();watchVideoPosters();return;}
-    const original=event.target.closest('[data-long-open]');if(original){openLongOriginal(Number(original.dataset.longOpen));return;}
-    const longer=event.target.closest('[data-long-choice]');if(longer){stopVideos();longFull=false;longChoice=Number(longer.dataset.longChoice);$('#longform').outerHTML=longShowcase();if(!edit)renderScenes();watchLongVideo();watchVideoPosters();return;}
-    const time=event.target.closest('[data-long-time]');if(time){playLong(Number(time.dataset.longTime));return;}
+    const longer=event.target.closest('[data-long-choice]');if(longer){stopVideos();longChoice=Number(longer.dataset.longChoice);$('#longform').outerHTML=longShowcase();if(!edit)renderScenes();watchLongVideo();watchVideoPosters();return;}
   });
   setInterval(()=>{
     const strip=$('#section-scene-examples .layout-grid');
@@ -975,7 +926,7 @@
     });
     dialog.querySelectorAll("[data-copy-prompt]").forEach(button=>originalPrompts.delete(button.dataset.copyPrompt));
     dialog.innerHTML = "";
-    if(longVisible&&!longFull)watchLongVideo();
+    if(longVisible)watchLongVideo();
   });
   document.addEventListener("click", event=>{
     const view=event.target.closest("[data-view-original-prompt]");

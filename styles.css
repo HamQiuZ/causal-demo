@@ -51,6 +51,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .section-kicker { margin-bottom: 16px; }
 .section-title { font-size: clamp(38px, 4.5vw, 64px); font-weight: 620; letter-spacing: -.055em; line-height: 1.04; text-wrap: balance; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin-bottom: 44px; }
+.section-heading > div:first-child { flex: 1; min-width: 0; }
 .section-heading > p { color: var(--muted); font-size: 14px; line-height: 1.7; }
 .site-header {
   position: sticky;
@@ -260,7 +261,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .intro-copy { max-width: 37em; color: #333f38; font-size: clamp(20px, 1.9vw, 27px); line-height: 1.5; letter-spacing: -.023em; text-wrap: pretty; }
 .overview-explanation {
   display: block;
-  max-width: 56ch;
+  max-width: none;
   margin-top: 22px;
   color: var(--muted);
   font-size: 17px;
@@ -291,14 +292,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 .method-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 42px; }
 .method-heading h3 { font-size: clamp(32px, 3.2vw, 46px); font-weight: 600; letter-spacing: -.05em; line-height: 1.12; }
 .method-heading > p { max-width: 355px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.method-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 85px); }
+.method-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 6vw, 85px); }
 .method-group { min-width: 0; }
 .method-group-heading { display: flex; align-items: center; gap: 12px; padding-top: 15px; border-top: 1px solid #bcc8bf; }
 .method-group-heading > span { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
 .method-group-heading h4 { color: var(--green); font-size: 19px; font-weight: 580; letter-spacing: -.02em; }
 .method-steps { display: grid; gap: 34px; margin: 28px 0 0; }
 .method-steps dt { font-size: 18px; font-weight: 550; letter-spacing: -.02em; line-height: 1.35; }
-.method-steps dd { max-width: 56ch; margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.72; text-wrap: pretty; }
+.method-steps dd { max-width: none; margin: 8px 0 0; color: var(--muted); font-size: 16px; line-height: 1.72; text-wrap: pretty; }
 .attention-figure { margin: 62px 0 0; padding: 30px; border: 1px solid var(--line); background: #fff; border-radius: 12px; scroll-margin-top: 24px; }
 .attention-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .attention-heading h4 { font-size: 26px; font-weight: 550; letter-spacing: -.03em; line-height: 1.3; }

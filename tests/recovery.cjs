@@ -14,7 +14,7 @@ for(const fault of ['audio','chapters','core']){
  const before=await page.locator('.deck-card.is-current').getAttribute('data-deck-index');await page.getByRole('button',{name:'Next example',exact:true}).click();
  const selected=await page.locator('.deck-card.is-current').getAttribute('data-deck-index');assert.notEqual(selected,before);
  if(fault!=='core')await page.getByRole('button',{name:fault==='audio'?'Retry audio':'Retry chapters',exact:true}).first().click({timeout:12000});
- await page.waitForSelector('#longform .chapter-card',{state:'attached'});await page.waitForSelector('.input-audio-compare[data-audio-src]',{state:'attached'});
+ await page.waitForSelector('#longform [data-long-video]',{state:'attached'});await page.waitForSelector('.input-audio-compare[data-audio-src]',{state:'attached'});
  assert.equal(await page.locator('.deck-card.is-current').getAttribute('data-deck-index'),selected);
  const detailResponse=page.waitForResponse(r=>r.url().includes('item-details.json'));
  await page.locator('[data-action="compare-open"]').first().click();const response=await detailResponse;assert.equal(response.status(),200);await page.waitForSelector('dialog[open] .pt-panel');
