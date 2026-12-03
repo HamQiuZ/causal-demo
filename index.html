@@ -120,22 +120,6 @@
           <a class="overview-thumbnail" href="assets/method-teaser.svg?v=r051" target="_blank" rel="noreferrer" aria-label="Open the full-size method overview">
             <img src="assets/method-teaser.svg?v=r051" width="1440" height="724" alt="Realita-H3 method overview" loading="lazy" decoding="async" />
           </a>
-          <div class="method-groups">
-            <article class="method-group" aria-labelledby="training-title">
-              <div class="method-group-heading"><span aria-hidden="true">01</span><h4 id="training-title">Two-stage training</h4></div>
-              <dl class="method-steps">
-                <div><dt>Causal SFT</dt><dd>Flow matching with ground-truth history.</dd></div>
-                <div><dt>Self-Gradient-Forcing</dt><dd>Four-step distillation.</dd></div>
-              </dl>
-            </article>
-            <article class="method-group" aria-labelledby="prompt-control-title">
-              <div class="method-group-heading"><span aria-hidden="true">02</span><h4 id="prompt-control-title">Prompt control</h4></div>
-              <dl class="method-steps">
-                <div><dt>Global &amp; motion prompts</dt><dd>A persistent global prompt anchors identity and scene. Independently encoded motion prompts govern each segment and switch at chunk boundaries.</dd></div>
-                <div><dt>Prompt-agnostic history</dt><dd>Both passes read retained clean media history. Denoising also attends to the active motion prompt; clean commit excludes it and writes reusable media KV.</dd></div>
-              </dl>
-            </article>
-          </div>
         <!--
 <figure class="paper-figure overview-figure attention-figure" id="attention-mask" aria-labelledby="attention-title">
           <div class="attention-heading">
