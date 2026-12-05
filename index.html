@@ -5,34 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Realita-H3 is a prompt-switchable autoregressive framework for joint audio-video digital human generation."
+      content="SenseNova-Realita is a prompt-switchable autoregressive framework for joint audio-video digital human generation."
     />
     <meta name="theme-color" content="#f7f8f4" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Realita-H3" />
+    <meta property="og:title" content="SenseNova-Realita" />
     <meta
       property="og:description"
       content="Prompt-switchable autoregressive audio-video digital human generation."
     />
-    <title>SenseNova-Realita-H3 — Prompt-Switchable Audio-Video Generation</title>
+    <title>SenseNova-Realita — Prompt-Switchable Audio-Video Generation</title>
     <link rel="preconnect" href="https://cdn-uploads.huggingface.co" crossorigin />
     <link rel="preconnect" href="https://huggingface.co" crossorigin />
     <link rel="preload" as="image" href="assets/brand/sensenova-logo.webp" fetchpriority="high" />
-    <link rel="preload" as="script" href="layout.js?v=r051" fetchpriority="high" />
+    <link rel="preload" as="script" href="layout.js?v=r053" fetchpriority="high" />
     <!-- showcase-preload -->
     <link rel="preload" as="image" href="media-small/r019_orbit_d016_p700_v2.webp" fetchpriority="high" />
     <!-- /showcase-preload -->
-    <link rel="preload" as="fetch" fetchpriority="high" crossorigin href="data/showcase.json?v=r051" />
-    <link rel="stylesheet" href="styles.css?v=r052" />
-    <link rel="stylesheet" href="layout.css?v=r051" />
-    <link rel="stylesheet" href="summary.css?v=r051" />
-    <script src="static.js?v=r051" defer></script>
-    <script src="layout.js?v=r051" defer fetchpriority="high"></script>
-    <script src="summary.js?v=r051" defer></script>
-    <script src="script.js?v=r051" defer></script>
-    <script src="hero-contours.js?v=r051" defer></script>
-    <script src="hero-speaker.js?v=r051" defer></script>
-    <script src="hero-flow.js?v=r051" defer></script>
+    <link rel="preload" as="fetch" fetchpriority="high" crossorigin href="data/showcase.json?v=r053" />
+    <link rel="stylesheet" href="styles.css?v=r053" />
+    <link rel="stylesheet" href="layout.css?v=r053" />
+    <link rel="stylesheet" href="summary.css?v=r053" />
+    <script src="static.js?v=r053" defer></script>
+    <script src="layout.js?v=r053" defer fetchpriority="high"></script>
+    <script src="summary.js?v=r053" defer></script>
+    <script src="script.js?v=r053" defer></script>
+    <script src="hero-contours.js?v=r053" defer></script>
+    <script src="hero-speaker.js?v=r053" defer></script>
+    <script src="hero-flow.js?v=r053" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -41,9 +41,9 @@
     <span class="figure-reader" id="full-attention" hidden></span>
     <header class="site-header" data-header>
       <div class="nav-shell">
-        <a class="header-logos" href="#top" aria-label="Realita-H3 home">
+        <a class="header-logos" href="#top" aria-label="SenseNova-Realita home">
           <img class="sensenova-logo" src="assets/brand/sensenova-logo.webp" width="192" height="72" alt="SenseNova" fetchpriority="high" />
-          <span class="wordmark">Realita<span class="wordmark-tag">H3</span></span>
+          <span class="wordmark">Realita</span>
         </a>
       </div>
     </header>
@@ -52,7 +52,7 @@
       <section id="top" class="hero">
         <div class="section-shell hero-inner">
           <h1 class="hero-title reveal">
-            <span>Realita</span><span>-H3</span>
+            <span>SenseNova</span><span>-Realita</span>
           </h1>
           <div class="hero-flow" aria-hidden="true">
             <canvas class="hero-silk"></canvas>
@@ -69,38 +69,11 @@
               <a class="button button-ghost" href="https://huggingface.co/sensenova/SekoTalk-H3" target="_blank" rel="noreferrer">
                 Hugging Face
               </a>
-            </div>
-            <div class="project-details" role="group" aria-labelledby="project-details-title">
-              <h2 class="project-details-title" id="project-details-title">Authors &amp; project details</h2>
-              <div class="project-information">
-                <div class="project-credits">
-                  <p class="hero-eyebrow">SENSETIME RESEARCH <span class="eyebrow-divider">/</span> AUDIO + VIDEO</p>
-                  <p class="authors">
-  <span class="author-name">Tianxiang Ren<sup>*</sup></span>, <span class="author-name">Zesong Qiu<sup>*</sup></span>, <span class="author-name">Xiangyu Fan<sup>†</sup></span>, <span class="author-name">Yukun Wei</span>, <span class="author-name">Yang Gao</span>,
-  <br />
-  <span class="author-name">Peng Gao</span>, <span class="author-name">Zhengyu Lin</span>, <span class="author-name">Jiecheng Zhou</span>, <span class="author-name">Bilang Zhang</span>, <span class="author-name">Liang Liu</span>, <span class="author-name">Yang Yong</span>,
-  <br />
-  <span class="author-name">Shiqiao Gu</span>, <span class="author-name">Ruihao Gong</span>, <span class="author-name">Dahua Lin</span>, <span class="author-name">Lei Yang<sup>✉</sup></span>
-</p>
-
-                  <p class="author-affiliations">
-  <span>SenseTime Research</span>
-  <span><sup>*</sup> Equal contribution</span>
-  <span><sup>†</sup> Project leader</span>
-  <span><sup>✉</sup> Corresponding author</span>
-</p>
-                </div>
-                <div class="release-resources">
-                  <a class="button button-secondary" href="#preview" aria-label="Demos section">Demos</a>
-                  <a class="button button-secondary resource-placeholder" role="link" aria-disabled="true">
-                    Paper · coming soon
-                  </a>
-                </div>
-              </div>
+              <a class="button button-ghost" href="#realtime">Demos</a>
             </div>
           </div>
         </div>
-        <a class="hero-scroll-cue" href="#preview" aria-label="Scroll down to demos">
+        <a class="hero-scroll-cue" href="#realtime" aria-label="Scroll down to the real-time demo">
           <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none">
             <path d="M12 5v14m-5.75-5.75L12 19l5.75-5.75"
               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -108,17 +81,22 @@
         </a>
       </section>
 
+      <section id="realtime" class="section section-shell realtime-section"><div class="section-heading"><div><h2 class="section-title">Real-Time Streaming</h2><div class="stat-strip" data-metrics="realtime"></div></div></div><div class="realtime-screen" data-realtime-demo></div></section>
+
       <div id="hero-showcase" class="hero-showcase">
           <section id="preview" class="early-preview" aria-label="Demo preview"></section>
       </div>
 
       <section id="motion-stage" class="section section-shell"></section>
+
+      <section id="long-stage" class="section section-shell"></section>
+      <section id="task-proof" class="section section-shell task-proof"></section>
       <section id="method-details-container" class="section section-shell overview-section">
         <section class="method-details" id="method-details" aria-labelledby="technical-title">
           <div class="section-heading"><div><h2 class="section-title" id="technical-title">How It Works</h2></div></div>
-          <p class="method-lede">Realita-H3 follows changing motion prompts while generating continuous audio and video, preserving character and scene through reusable context.</p>
-          <a class="overview-thumbnail" href="assets/method-teaser.svg?v=r051" target="_blank" rel="noreferrer" aria-label="Open the full-size method overview">
-            <img src="assets/method-teaser.svg?v=r051" width="1440" height="724" alt="Realita-H3 method overview" loading="lazy" decoding="async" />
+          <p class="method-lede">SenseNova-Realita follows changing motion prompts while generating continuous audio and video, preserving character and scene through reusable context.</p>
+          <a class="overview-thumbnail" href="assets/method-teaser.svg?v=r053" target="_blank" rel="noreferrer" aria-label="Open the full-size method overview">
+            <img src="assets/method-teaser.svg?v=r053" width="1440" height="724" alt="SenseNova-Realita method overview" loading="lazy" decoding="async" />
           </a>
         <!--
 <figure class="paper-figure overview-figure attention-figure" id="attention-mask" aria-labelledby="attention-title">
@@ -136,7 +114,7 @@
               <p class="mask-view-description" id="mask-view-description" role="status" aria-live="polite">Clean media never attends to motion prompts.</p>
               <div class="mask-scroll" tabindex="0" role="region" aria-label="Attention matrix. Scroll horizontally on small screens.">
                 <table class="native-mask" aria-labelledby="mask-svg-title" aria-describedby="mask-svg-desc">
-                  <caption class="sr-only"><span id="mask-svg-title">Realita-H3 attention mask</span>. <span id="mask-svg-desc">Rows are queries; columns are keys. Filled cells indicate allowed attention. The 16 by 16 mask preserves the supplied connections across motion-prompt rows. Clean media rows never attend to motion prompts or noisy media chunks.</span></caption>
+                  <caption class="sr-only"><span id="mask-svg-title">SenseNova-Realita attention mask</span>. <span id="mask-svg-desc">Rows are queries; columns are keys. Filled cells indicate allowed attention. The 16 by 16 mask preserves the supplied connections across motion-prompt rows. Clean media rows never attend to motion prompts or noisy media chunks.</span></caption>
                   <colgroup><col class="native-mask-query"></colgroup>
                   <colgroup span="2"></colgroup><colgroup span="7"></colgroup><colgroup span="7"></colgroup>
                   <thead>
@@ -498,21 +476,33 @@
         </section>
       </section>
 
-      <section id="task-proof" class="section section-shell task-proof"></section>
-      <section id="long-stage" class="section section-shell"></section>
       <section id="more-demos" class="section section-shell demo-library-section">
         <div class="section-heading"><div><h2 class="section-title">Gallery</h2></div></div>
         <div id="layout-rest"></div>
       </section>
 
-      <section id="citation" class="section citation-section">
-        <div class="section-shell citation-layout">
-          <div class="citation-heading reveal"><h2 class="section-title">Citation</h2><span class="citation-coming-soon">Coming soon</span></div>
+      <section id="contributors" class="section contributors-section">
+        <div class="section-shell">
+          <div class="section-heading"><div><h2 class="section-title">Contributors</h2></div></div>
+                  <p class="authors">
+  <span class="author-name">Tianxiang Ren<sup>*</sup></span>, <span class="author-name">Zesong Qiu<sup>*</sup></span>, <span class="author-name">Xiangyu Fan<sup>†</sup></span>, <span class="author-name">Yukun Wei</span>, <span class="author-name">Yang Gao</span>,
+  <br />
+  <span class="author-name">Peng Gao</span>, <span class="author-name">Zhengyu Lin</span>, <span class="author-name">Jiecheng Zhou</span>, <span class="author-name">Bilang Zhang</span>, <span class="author-name">Liang Liu</span>, <span class="author-name">Yang Yong</span>,
+  <br />
+  <span class="author-name">Shiqiao Gu</span>, <span class="author-name">Ruihao Gong</span>, <span class="author-name">Dahua Lin</span>, <span class="author-name">Lei Yang<sup>✉</sup></span>
+</p>
+
+                  <p class="author-affiliations">
+  <span>SenseTime Research</span>
+  <span><sup>*</sup> Equal contribution</span>
+  <span><sup>†</sup> Project leader</span>
+  <span><sup>✉</sup> Corresponding author</span>
+</p>
         </div>
       </section>
     </main>
     <footer class="site-footer">
-      <div class="section-shell footer-inner"><a class="wordmark" href="#top">Realita<span class="wordmark-tag">H3</span></a><span>Prompt-switchable audio-video generation.</span><a href="https://github.com/ttxxr/Realita-H3-Preview">Explore the code <span aria-hidden="true">↗</span></a></div>
+      <div class="section-shell footer-inner"><a class="wordmark" href="#top">SenseNova-Realita</a><span>Prompt-switchable audio-video generation.</span><a href="https://github.com/ttxxr/Realita-H3-Preview">Explore the code <span aria-hidden="true">↗</span></a></div>
     </footer>
   </body>
 </html>

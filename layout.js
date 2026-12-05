@@ -8,8 +8,12 @@
     return weight || "Weight pending";
   };
   const staticSite = !!window.LAYOUT_STATIC;
-  const STATIC_DATA_VERSION = "r051";
+  const STATIC_DATA_VERSION = "r053";
   const versionedData = url => `${url}${url.includes("?") ? "&" : "?"}v=${STATIC_DATA_VERSION}`;
+  // Fill `value` when measured; null renders a "—" placeholder. REALTIME_DEMO.src empty = placeholder frame.
+  const METRICS={realtime:[{value:null,unit:'s',label:'Streaming latency'}],motion:[{value:'0.71',unit:'s',label:'Prompt switch interval'},{value:null,unit:'%',label:'On-beat success rate'},{value:null,unit:'s',label:'P90 response time'},{value:null,unit:'s',label:'P95 response time'}]};
+  const REALTIME_DEMO={src:'',poster:''};
+  const statStrip=key=>`<div class="stat-strip">${METRICS[key].map(({value,unit,label})=>`<div class="stat${value==null?' is-pending':''}"><strong>${escape(value??'—')}<small>${escape(unit)}</small></strong><span>${escape(label)}</span></div>`).join('')}</div>`;
   const siteAsset = path => staticSite ? (window.LAYOUT_URLS[path] || path) : path;
   let board, library, byId, ringPosters = {}, optimizedImages = {}, edit = !staticSite && !window.LAYOUT_ARCHIVE && !new URLSearchParams(location.search).has("view"), drawerOpen = true;
   let selected = {}, drag = null, saveQueue = Promise.resolve(), activeCompare = null;
@@ -401,7 +405,7 @@
     const source=board.panes.find(p=>p.id==='pane-compare-one-reference'),group=comparisonGroups().find(([id])=>id===comparisonImage)||comparisonGroups()[0];
     return {...source,id:'pane-compare-one-reference',mode:'compare',cols:3,title:'3 Modes',subtitle:'',collapsed:false,items:(group?.[1]||[]).sort((a,b)=>['Ref2VA','RefA2V','RefA2VA'].indexOf(a.task)-['Ref2VA','RefA2V','RefA2VA'].indexOf(b.task)).filter(i=>!board.hidden?.includes(i.id)).map(i=>({id:i.id,weight:i.default_weight,caption:'',label:'',comment:''}))};
   }
-  function comparisonShowcase(){const selector=`<div class="comparison-groups" aria-label="Choose a comparison example">${comparisonGroups().map(([id,rows],i)=>`<button data-comparison-image="${escape(id)}" aria-pressed="${id===comparisonImage}" aria-label="Example ${i+1}"><img loading="lazy" decoding="async" src="${escape(imageAsset(rows[0].poster))}" alt=""></button>`).join('')}</div>`;return paneHtml(comparisonPane(),1).replace('</h2>','</h2><p class="overview-explanation realita-copy"><strong>3 Modes.</strong> Given a reference image, Realita supports audio–video generation from text, video generation driven by recorded speech, and audio–video generation from text and a reference voice. Driving speech supplies the spoken content; in the reference-voice setting, text specifies the new utterance and the audio reference conditions its vocal characteristics. The examples use the same reference image across all three settings.</p>').replace('<p class="layout-compare-hint">',selector+'<p class="layout-compare-hint">').replace(/<p class="layout-compare-hint">Hover to preview[^<]*<\/p>/,'');}
+  function comparisonShowcase(){const selector=`<div class="comparison-groups" aria-label="Choose a comparison example">${comparisonGroups().map(([id,rows],i)=>`<button data-comparison-image="${escape(id)}" aria-pressed="${id===comparisonImage}" aria-label="Example ${i+1}"><img loading="lazy" decoding="async" src="${escape(imageAsset(rows[0].poster))}" alt=""></button>`).join('')}</div>`;return paneHtml(comparisonPane(),1).replace('</h2>','</h2><p class="overview-explanation realita-copy"><strong>3 Modes.</strong> Given a reference image, SenseNova-Realita supports audio–video generation from text, video generation driven by recorded speech, and audio–video generation from text and a reference voice. Driving speech supplies the spoken content; in the reference-voice setting, text specifies the new utterance and the audio reference conditions its vocal characteristics. The examples use the same reference image across all three settings.</p>').replace('<p class="layout-compare-hint">',selector+'<p class="layout-compare-hint">').replace(/<p class="layout-compare-hint">Hover to preview[^<]*<\/p>/,'');}
   let comparisonObserver=null,comparisonVisible=false;
   function watchInputVideos(){
     comparisonObserver?.disconnect();comparisonVisible=false;
@@ -425,7 +429,7 @@
     watchRing();
     let nav=$('.section-float-nav');
     if(!nav){nav=document.createElement('nav');nav.className='section-float-nav';nav.setAttribute('aria-label','Page sections');document.body.append(nav);}
-    const sections=[['preview','Showcase'],['section-pane-action-1','Motion'],['method-details-container','Method'],['section-pane-compare-one-reference','Modes'],['longform','Duration'],['more-demos','Gallery'],['citation','Citation']];
+    const sections=[['realtime','Live'],['preview','Showcase'],['section-pane-action-1','Motion'],['longform','Duration'],['section-pane-compare-one-reference','Modes'],['method-details-container','Method'],['more-demos','Gallery'],['contributors','Team']];
     nav.innerHTML=sections.map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');updateSectionNav();
   }
   const ringPreview=document.createElement("video");
@@ -580,7 +584,7 @@
     const panes=board.panes.filter(p=>p.id.startsWith('pane-action-'));
     const pane=panes.find(p=>p.id===actionChoice)||panes[0];if(!pane)return '';
     const chooser=motionChooser(panes,pane);
-    return `<article class="layout-pane motion-showcase" id="section-pane-action-1"><div class="section-heading"><div><h2 class="section-title">One Opening, Different Directions</h2><p class="overview-explanation realita-copy"><strong>Prompt-switchable motion generation.</strong> Realita accepts successive motion prompts during continuous generation. We illustrate this capability with three continuations that share the same reference image and opening segment. Each continuation uses a different sequence of six motion prompts, allowing qualitative comparison of gestures, postures, and expressions under changing text conditions.</p></div></div>
+    return `<article class="layout-pane motion-showcase" id="section-pane-action-1"><div class="section-heading"><div><h2 class="section-title">Switch Motion Prompts Mid-Stream</h2>${statStrip('motion')}<p class="overview-explanation realita-copy"><strong>Prompt-switchable motion generation.</strong> SenseNova-Realita accepts successive motion prompts during continuous generation. We illustrate this capability with three continuations that share the same reference image and opening segment. Each continuation uses a different sequence of six motion prompts, allowing qualitative comparison of gestures, postures, and expressions under changing text conditions.</p></div></div>
       <div class="branch-film"><video controls playsinline preload="none" data-poster="${escape(imageAsset(siteAsset(actionAsset(pane.id)+'.jpg')))}" data-branch-film></video><button class="layout-play" data-action="branch-film-play" data-pane="${escape(pane.id)}" data-src="${siteAsset(actionAsset(pane.id)+'.mp4')}" aria-label="Play motion film">▶</button></div>
       ${chooser}
       <div class="branch-originals"><span>Originals</span>${pane.items.map((e,i)=>{const letter=String.fromCharCode(65+i);return `<button data-action="compare-open" data-pane="${escape(pane.id)}" data-item="${escape(e.id)}" aria-label="${escape(`Open original clip ${letter} and its prompts`)}">${letter} ↗</button>`;}).join('')}</div></article>`;
@@ -598,7 +602,7 @@
       const cards=[...row.children],track=document.createElement('div');
       track.className='scene-track';
       cards.forEach(card=>track.append(card));
-      cards.forEach(card=>{const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.inert=true;track.append(copy);});
+      cards.forEach(card=>{const copy=card.cloneNode(true);copy.setAttribute('aria-hidden','true');copy.querySelectorAll('button,video,a').forEach(n=>n.tabIndex=-1);track.append(copy);});
       row.append(track);
       return {row,track,dir:index%2?1:-1,x:0,half:0};
     });
@@ -712,7 +716,9 @@
     toolbar.innerHTML = staticSite ? '' : `<a href="/versions/index.html">Versions · r033</a><button data-action="toggle-edit" aria-pressed="${edit}">${edit ? "Edit: on" : "Edit"}</button>${edit ? `<button data-action="toggle-library" aria-pressed="${drawerOpen}">${drawerOpen ? "Hide library" : "Library"}</button><button data-action="add-pane">+ Pane</button><a href="/api/export.md" target="_blank">Export .md</a>` : ""}`;
     const stage=(id)=>{let node=$(`#${id}`);if(!node){node=document.createElement('section');node.id=id;node.className='section section-shell';}return node;};
     const motion=stage('motion-stage'),long=stage('long-stage');
-    $('#hero-showcase').after(motion);motion.after($('#method-details-container'));$('#method-details-container').after($('#task-proof'));$('#task-proof').after(long);long.after($('#more-demos'));
+    $('#hero-showcase').after(motion);motion.after(long);long.after($('#task-proof'));$('#task-proof').after($('#method-details-container'));$('#method-details-container').after($('#more-demos'));
+    const metrics=$('[data-metrics="realtime"]');if(metrics)metrics.outerHTML=statStrip('realtime');
+    const realtime=$('[data-realtime-demo]');if(realtime){if(REALTIME_DEMO.src){realtime.classList.remove('is-pending');realtime.innerHTML=`<video controls playsinline preload="none" poster="${escape(REALTIME_DEMO.poster)}"></video><button class="layout-play" data-realtime-play aria-label="Play real-time demo">▶</button>`;}else{realtime.classList.add('is-pending');realtime.innerHTML='<p class="realtime-pending">Real-time demo recording · to be added</p>';}}
     if(edit) {
       $("#task-proof").hidden=true;
       motion.hidden=long.hidden=true;
@@ -754,7 +760,7 @@
     selected[dest.id] = id;
     save(); render();
   }
-  function activate(pane, id) {
+  function activate(pane, id, button) {
     const entry = pane.items.find(e => e.id === id), item = byId[id];
     if (!entry || !item) return;
     if (pane.mode === "rail" && selected[pane.id] !== id) {
@@ -762,7 +768,7 @@
     }
     stopVideos();
     if (!hasVideo(entry,item)) return;
-    const video = (dialog.open ? dialog : document).querySelector(`[data-player="${CSS.escape(pane.id + ":" + id)}"]`);
+    const video = button?.closest(".layout-player")?.querySelector("video[data-player]") || (dialog.open ? dialog : document).querySelector(`[data-player="${CSS.escape(pane.id + ":" + id)}"]`);
     if (!video) return;
     video.src = window.LAYOUT_ORIGINAL_URLS[item.weights[entry.weight]] || item.weights[entry.weight];
     const play = video.parentElement.querySelector(".layout-play");
@@ -982,6 +988,7 @@
       if (!row.classList.contains("comparing") && !row.contains(document.activeElement) && !row.matches(":hover")) clearCompare(row);
     }, 0);
   });
+  document.addEventListener('click',event=>{const button=event.target.closest('[data-realtime-play]');if(!button)return;stopVideos();const video=button.parentElement.querySelector('video');video.src=REALTIME_DEMO.src;button.hidden=true;video.play().catch(()=>{button.hidden=false;});});
   document.addEventListener("pointerdown", event => {
     const panel = event.target.closest(".layout-compare-panel");
     if (panel && event.pointerType === "touch") panel.dataset.touchWasActive = String(panel.classList.contains("active"));
@@ -1036,7 +1043,7 @@
       }
       return;
     }
-    if (action === "play" || action === "select") { activate(pane,id); return; }
+    if (action === "play" || action === "select") { activate(pane,id,button); return; }
     if (action === "collapse") pane.collapsed = !pane.collapsed;
     if (action === "delete-pane") {
       if (!confirm(`Delete "${pane.title}"? Its items will return to the library.`)) return;

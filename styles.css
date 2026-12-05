@@ -380,7 +380,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   html:not(.js) .site-nav { flex-wrap: wrap; width: 100%; gap: 0 14px; }
   html:not(.js) .site-nav a { padding: 5px 0; font-size: 12px; }
   .hero { --glow-x: 106%; --glow-y: 22%; padding-top: clamp(20px, 4svh, 40px); }
-  .hero-title { font-size: clamp(54px, 16vw, 92px); }
+  .hero-title { font-size: clamp(54px, 16vw, 92px); }.hero-title span:last-child { display:inline-block; }
   .hero-subtitle { max-width: 35ch; margin-top: 24px; font-size: 20px; line-height: 1.43; text-wrap: pretty; }
   .desktop-only { display: none; }
   .hero-tools { margin-top: 18px; }
@@ -534,3 +534,5 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 }
 .figure-reader:target ~ main :is(.method-teaser,.method-details,.attention-figure) { max-width: none; margin: 0; }
 #full-attention:target ~ main .method-details { border: 0; padding: 0; }
+
+.contributors-section { border-top:1px solid var(--line); }

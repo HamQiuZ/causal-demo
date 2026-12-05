@@ -911,3 +911,15 @@ button.pt-chip{cursor:pointer}button.pt-chip:hover{border-color:var(--task-color
  #longform .longform-main,#long-stage .longform-main.has-film{padding:12px;gap:12px}
  #longform .longform-chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+.stat-strip { display:flex; flex-wrap:wrap; gap:14px 28px; margin:14px 0; }
+.stat { display:grid; gap:3px; }
+.stat strong { color:var(--green); font-size:34px; font-weight:620; letter-spacing:-.04em; line-height:1; }
+.stat strong small { margin-left:3px; font-size:.55em; font-weight:550; letter-spacing:0; }
+.stat span { color:var(--muted); font-size:12px; line-height:1.35; }
+.stat.is-pending strong { color:var(--muted); }
+.realtime-screen { position:relative; max-width:1120px; aspect-ratio:16/9; margin:0 auto; overflow:hidden; border:1px dashed #bdcbbd; border-radius:20px; background:#edf2e9; }
+.realtime-screen video { display:block; width:100%; height:100%; object-fit:contain; }
+.realtime-screen.is-pending { display:grid; place-items:center; }
+.realtime-pending { margin:0; padding:20px; color:#718174; font-size:14px; text-align:center; }
+@media(max-width:600px) { .stat-strip { gap:12px 20px; } .stat strong { font-size:26px; } .stat span { font-size:11px; } .realtime-pending { font-size:12px; } }

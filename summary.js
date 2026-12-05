@@ -7,14 +7,14 @@
     tv: '<svg viewBox="0 0 40 32" aria-hidden="true"><rect x="6" y="9" width="28" height="18" rx="3"/><path d="M16 9l-4-5M24 9l4-5M17.9 15v6l5-3z"/><path d="M14 30h12"/></svg>',
   };
   const steps = [
-    ["motion", "New instructions", "#section-pane-action-1"],
-    ["modes", "Three modes", "#section-pane-compare-one-reference"],
+    ["tv", "Real-time streaming", "#realtime"],
+    ["motion", "Motion Control", "#section-pane-action-1"],
     ["clock", "Long horizon", "#longform"],
-    ["tv", "Real-time streaming", "#method-details-container"],
+    ["modes", "Three modes", "#section-pane-compare-one-reference"],
   ];
   const band = document.createElement("nav");
   band.className = "sum";
-  band.setAttribute("aria-label", "What Realita-H3 does");
+  band.setAttribute("aria-label", "What SenseNova-Realita does");
   band.innerHTML = `<i class="sum-arrow" aria-hidden="true"></i><ol>${steps.map(([k, a, h]) =>
     `<li><a href="${h}"><span class="sum-ico">${icons[k]}</span><span class="sum-txt"><strong>${a}</strong></span></a></li>`).join("")}</ol>`;
   const arrow = band.firstElementChild, items = [...band.querySelectorAll("li")];
